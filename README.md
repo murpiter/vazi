@@ -1,6 +1,6 @@
 # Vazi (ვაზი, "grapevine")
 
-A free game for learning Georgian from zero, made for Russian speakers. Short lessons hang like painted suns on a branch that runs down through Georgian landscapes and puppet-theatre scenes.
+A free game for learning Georgian from zero, made for the people who come to live in Georgia. In Russian and English. Short lessons hang like painted suns on a branch that runs down through Georgian landscapes and puppet-theatre scenes.
 
 - 2096 words and 404 sentences in 8 levels, from everyday words to rare ones
 - A transliteration (Latin or Cyrillic) next to every Georgian word, always computed from the spelling
@@ -9,7 +9,7 @@ A free game for learning Georgian from zero, made for Russian speakers. Short le
 - Works on phones, installs to the home screen and plays offline
 - No accounts, ads or tracking: progress stays in the browser and moves between devices as a file
 
-The interface is in Russian; code, comments and docs are in English.
+The language follows the browser on the first visit and switches with one tap in the top bar. A link ending in `?lang=en` opens in English. Progress is the same in both languages.
 
 ## Run it
 
@@ -21,7 +21,7 @@ npm start
 
 Then open http://localhost:8123. Any static host can serve the `site/` folder as it is.
 
-After changing anything in `site/` or `tools/course/`, refresh the generated files (`course.js`, `files.json`, `sw.js`):
+After changing anything in `site/`, `tools/course/` or `tools/english/`, refresh the generated files (`course.js`, `english.js`, `files.json`, `sw.js`):
 
 ```bash
 npm run build
@@ -35,6 +35,8 @@ Set `SITE_URL` to the public address to write the link-preview tags.
 | --- | --- |
 | `site/js/content.js` | Letters, transliteration rules, units `u1`-`u12`, the order of levels |
 | `tools/course/*.txt` | Source text of units `w01`-`w62`, compiled into `site/js/course.js` |
+| `tools/english/*.txt` | The English side of every unit, compiled into `site/js/english.js` |
+| `site/js/i18n.js` | Interface language: `T('Слова', 'Words')` holds both texts in place |
 | `site/js/lesson.js` | Task types and the lesson player |
 | `site/js/store.js` | Progress, streaks, badges, merging of two saves |
 | `site/js/device.js` | Back button, installing, offline download, moving progress |
@@ -52,6 +54,16 @@ Edit `tools/course/*.txt`:
 - Lesson title: ქართული=перевод # optional note; ...
 > ქართული წინადადება. | Перевод. | word: gloss · word: gloss
 ```
+
+`tools/english/*.txt` holds the same units line by line, in the same order, without the Georgian:
+
+```
+@w01 | Unit title | Place name | Tip
+- Lesson title: meaning # optional note; ...
+> Translation | gloss · gloss
+```
+
+`npm run check:content` reports any line where the two languages differ in length, and `node tools/dump_translate.js` prints all three side by side for proofreading.
 
 Use commas, not semicolons, inside a translation. **Never rename unit ids** (`u1`, `w01`, ...): saved progress refers to them. The same goes for the spelling of a word, whose progress starts over if it changes. New words also need a new voice render.
 
@@ -71,11 +83,11 @@ npm run check:touch
 npm run check:phones
 ```
 
-`check:play` plays the entire course. To run it in parallel parts, call `node tools/check.js URL shots play PART OF`.
+Set `UI=en` to run the browser checks in English. `check:play` plays the entire course. To run it in parallel parts, call `node tools/check.js URL shots play PART OF`.
 
 ## Known limits
 
-- The words have not been proofread by a native speaker yet. Most were checked against a Georgian word list, the rest by hand.
+- Neither the Georgian nor the translations have been proofread by a native speaker yet. Most were checked against a Georgian word list, the rest by hand.
 - The order from common to rare is an editorial judgement, not a corpus count.
 - Tested in Chromium at phone sizes, not yet on a real iPhone.
 

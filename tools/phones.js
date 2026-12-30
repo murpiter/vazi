@@ -26,7 +26,7 @@ const FAULTS = `(() => { const out = [], W = innerWidth, root = $('sheet').open 
 (async () => {
   const b = await chromium.launch();
   await Promise.all(Object.entries(PHONES).filter(([n]) => !only.length || only.includes(n)).map(async ([name, [width, height]]) => {
-    const c = await b.newContext({ viewport: { width, height }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' }), p = await c.newPage(), shots = [];
+    const c = await b.newContext({ locale: process.env.UI === 'en' ? 'en-US' : 'ru-RU', viewport: { width, height }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' }), p = await c.newPage(), shots = [];
     p.on('pageerror', e => console.log(name, 'ERROR', e.message));
     await p.goto(url); await p.waitForFunction('typeof voiceIndex !== "undefined" && voiceIndex');
     for (const [s, code] of SCREENS) { await p.evaluate(`(() => { ${code} })()`); await p.waitForTimeout(350); const f = await p.evaluate(FAULTS); if (f.length) console.log(name.padEnd(7), s.padEnd(10), f.slice(0, 5).join(' | ')); shots.push([s, (await p.screenshot({ type: 'jpeg', quality: 80 })).toString('base64')]); }

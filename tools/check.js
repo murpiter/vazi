@@ -15,7 +15,7 @@ const solve = `(() => { const e = L.q[L.i], click = s => play.querySelector(s).c
   click('[data-a="check"]'); })()`;
 (async () => {
   const b = await chromium.launch(), errors = [];
-  const open = async o => { const c = await b.newContext(o), p = await c.newPage(); p.on('pageerror', e => errors.push(e.stack)); p.on('console', m => m.type() === 'error' && errors.push(m.text() + ' ' + (m.location().url || ''))); await p.goto(url); await p.waitForFunction('typeof voiceIndex !== "undefined" && voiceIndex'); return p; };
+  const open = async o => { const c = await b.newContext({ locale: process.env.UI === 'en' ? 'en-US' : 'ru-RU', ...o }), p = await c.newPage(); p.on('pageerror', e => errors.push(e.stack)); p.on('console', m => m.type() === 'error' && errors.push(m.text() + ' ' + (m.location().url || ''))); await p.goto(url); await p.waitForFunction('typeof voiceIndex !== "undefined" && voiceIndex'); return p; };
   if (what === 'play') {
     const p = await open({ viewport: { width: 390, height: 800 } });
     const r = await p.evaluate(`(() => { window.missRate = .12; const log = {}, wide = [];

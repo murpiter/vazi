@@ -37,6 +37,7 @@ a { color: inherit; } svg { width: 24px; height: 24px; flex: none; }
 #bar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; height: calc(56px + var(--top)); padding: var(--top) calc(16px + var(--right)) 0 calc(16px + var(--left)); background: var(--deep); } #top { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 claude-share { --claude-color: var(--bone); --claude-background: transparent; }
 .brand { font: 800 24px var(--head); color: var(--ochre); white-space: nowrap; } .brand .ge { font-size: 16px; color: var(--lilac); }
+.lang { min-width: 44px; min-height: 44px; margin-right: auto; border: 0; background: none; color: var(--lilac); font: 700 15px var(--body); cursor: pointer; } .lang:active { color: var(--ochre); }
 .stats { display: flex; gap: 16px; } .stats > span { display: flex; align-items: center; gap: 6px; } .stats svg { color: var(--ochre); width: 22px; } .stats small { color: var(--lilac); }
 .berry { width: 17px; height: 17px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #d9a5b4 0 12%, #8c2f4a 26%, #57172f); }
 #nav { position: fixed; z-index: 6; inset: auto 0 0; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--deep); padding: 0 var(--right) var(--bottom) var(--left); }

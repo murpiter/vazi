@@ -17,7 +17,7 @@ let jugs = 0; // gradient and clip ids must be unique: hidden copies would break
 function jug(share, from = share) {
   const id = ++jugs;
   const top = v => 196 - Math.min(1, Math.max(0, v)) * 146;
-  return `<svg class="jug" viewBox="0 0 200 212" role="img" aria-label="Кувшин на сегодня полон на ${Math.min(100, Math.round(share * 100))}%">
+  return `<svg class="jug" viewBox="0 0 200 212" role="img" aria-label="${T('Кувшин на сегодня полон на', "Today's jug is full to")} ${Math.min(100, Math.round(share * 100))}%">
     <defs><clipPath id="jugclip${id}"><path d="${JUG}"/></clipPath><linearGradient id="clay${id}" x1="0" x2="1"><stop stop-color="#d98a55"/><stop offset=".55" stop-color="#b3603f"/><stop offset="1" stop-color="#7a3a35"/></linearGradient></defs>
     <path d="M80 34C40 34 22 62 34 100" fill="none" stroke="#9a5039" stroke-width="12" stroke-linecap="round"/><path d="${JUG}" fill="#33222a"/>
     <g clip-path="url(#jugclip${id})"><g class="wine" style="--from:${top(from) - top(share)}px"><path d="M0 ${top(share)}q25-9 50 0t50 0 50 0 50 0V420H0Z" fill="#8a2338"/><path d="M0 ${top(share)}q25-9 50 0t50 0 50 0 50 0" fill="none" stroke="#c4576a" stroke-width="4"/></g>

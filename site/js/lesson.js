@@ -3,12 +3,12 @@ const rnd = n => Math.floor(Math.random() * n);
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 // ---------- Showing Georgian ----------
-const tr = ge => S.set.alphabet === 'cyr' ? cyrillic(ge) : latin(ge);
+const tr = ge => LANG === 'ru' && S.set.alphabet === 'cyr' ? cyrillic(ge) : latin(ge);
 const geo = (ge, cls = '') => `<span class="ge ${cls}" lang="ka">${ge}</span>`;
 const lat = ge => `<span class="tr" translate="no">${tr(ge)}</span>`;
 // The one way a word appears: transliteration and script together. CSS decides which one leads.
 const word = (ge, cls = '') => `<span class="word ${cls}">${lat(ge)}${geo(ge)}</span>`;
-const say = (key, label = 'Послушать') => canSpeak() && hasClip(key) ? `<button class="say" data-a="say" data-key="${key}" aria-label="${label}">${ICON.sound}</button>` : '';
+const say = key => canSpeak() && hasClip(key) ? `<button class="say" data-a="say" data-key="${key}" aria-label="${T('Послушать', 'Listen')}">${ICON.sound}</button>` : '';
 
 // ---------- Building tasks ----------
 // Near-synonyms never compete in one task.
@@ -17,7 +17,7 @@ const LOOKALIKES = ['კი დიახ', 'გამარჯობა გა�
   'საშინელი საშიში', 'ტაძარი ეკლესია მონასტერი', 'ხალხი მოსახლეობა', 'ბრძენი ჭკვიანი', 'ხმა ბგერა', 'ადვილი მსუბუქი მარტივი', 'წერა წერილი', 'სქელი მსუქანი', 'გამხდარი თხელი', 'სინათლე ნათელი', 'სამუშაო მუშაობა', 'ცხოვრება სიცოცხლე', 'გზა ბილიკი', 'დასვენება შესვენება',
   'მომწონს მიყვარს', 'ვჩქარობ მეჩქარება', 'ნამცხვარი ტორტი', 'ამბავი ისტორია მოთხრობა', 'საშინელება შიში', 'მშვიდი ჩუმი', 'უცებ მაშინვე სწრაფად', 'ვიბან ვრეცხავ', 'სახლი ბინა შენობა', 'მუდამ ყოველთვის', 'ზოგჯერ ხანდახან', 'ზღაპარი იგავი ლეგენდა მითი', 'მოხუცი ხანდაზმული ძველი',
   'დიდი დიადი', 'ბრწყინვალე შესანიშნავი საოცარი', 'მგზავრობა მოგზაურობა', 'ბინდი დაისი საღამო', 'აისი განთიადი', 'ორნამენტი ჩუქურთმა', 'დაცვა თავდაცვა', 'სოფელი ფერმა', 'უცნობი უცხოელი', 'პატიება ბოდიში', 'გონება ტვინი', 'დუმილი სიჩუმე', 'შეცვლა ცვლილება', 'ღობე ჭიშკარი', 'ნაპირი სანაპირო პლაჟი', 'ხანჯალი დანა'].map(g => g.split(' '));
-const senses = id => (WORDS[id]?.ru || '').split(/[,(]/).map(x => x.replace(')', '').trim()).filter(Boolean);
+const senses = id => (WORDS[id] ? `${WORDS[id].ru},${WORDS[id].en}` : '').split(/[,(]/).map(x => x.replace(')', '').trim()).filter(Boolean);
 const clash = (a, b) => a === b || LOOKALIKES.some(p => p.includes(a) && p.includes(b)) || senses(a).some(x => senses(b).includes(x));
 const wordsUpTo = unit => UNITS.slice(0, unit + 1).flatMap(u => u.words);
 const sentencesUpTo = unit => SENTENCES.filter(s => s.unit <= unit);
@@ -38,13 +38,14 @@ function pairs(ids) {
   for (const id of shuffle(ids)) { if (out.length === 5) break; if (!out.some(o => clash(o, id))) out.push(id); }
   return out.length < 3 ? null : { t: 'pairs', ids: out, right: shuffle(out) };
 }
-const NAMES = /^(Ана|Тбилиси|Грузи[яию]|Батуми|Мцхета|Кахетия|Италия|Колхида|Бог)$/;
+const NAMES = /^(Ана|Тбилиси|Грузи[яию]|Батуми|Мцхета|Кахетия|Италия|Колхида|Бог|I|I'm|Ana|Tbilisi|Georgian?|Batumi|Mtskheta|Kakheti|Italy|Colchis|God|Queen)$/;
 const geTokens = s => s.ge.split(' ').map(w => w.replace(/[^ა-ჰ]/g, ''));
-const ruTokens = s => s.ru.split(' ').map((w, i) => { w = w.replace(/[^а-яёА-ЯЁ-]/g, ''); return i || NAMES.test(w) ? w : w[0].toLowerCase() + w.slice(1); }).filter(Boolean);
-const tokens = (s, dir) => dir === 'ge' ? geTokens(s) : ruTokens(s);
+const meanTokens = s => mean(s).split(' ').map((w, i) => { w = w.replace(/[^а-яёА-ЯЁa-zA-Z'-]/g, ''); return i || NAMES.test(w) ? w : w[0].toLowerCase() + w.slice(1); }).filter(Boolean);
+const tokens = (s, dir) => dir === 'ge' ? geTokens(s) : meanTokens(s); // dir 'ru' means "into the player's language"
+const ARTICLES = ['a', 'an', 'the']; // as spare tiles they would make a second right answer
 function build(si, dir) {
   const s = SENTENCES[si], own = tokens(s, dir);
-  const extra = shuffle([...new Set(sentencesUpTo(s.unit).flatMap(x => tokens(x, dir)))].filter(w => !own.some(o => clash(o, w))));
+  const extra = shuffle([...new Set(sentencesUpTo(s.unit).flatMap(x => tokens(x, dir)))].filter(w => !ARTICLES.includes(w) && !own.some(o => clash(o, w))));
   return { t: 'build', s: si, dir, tiles: shuffle([...own, ...extra.slice(0, own.length > 3 ? 2 : 3)]) };
 }
 function gap(si) {
@@ -60,7 +61,7 @@ function hard(id, unit) {
   const k = kinds[rnd(kinds.length)];
   return k === 'spell' ? spell(id) : pick(id, k, unit);
 }
-const sentenceTask = si => { const r = rnd(3), s = SENTENCES[si]; return r === 0 && geTokens(s).length > 1 ? gap(si) : build(si, r === 1 && ruTokens(s).length > 1 ? 'ru' : 'ge'); };
+const sentenceTask = si => { const r = rnd(3), s = SENTENCES[si]; return r === 0 && geTokens(s).length > 1 ? gap(si) : build(si, r === 1 && meanTokens(s).length > 1 ? 'ru' : 'ge'); };
 
 function newLesson(node) {
   const q = [];
@@ -133,13 +134,13 @@ const itemOf = e => e.ge ? 'L:' + e.ge : e.t === 'read' || (e.t === 'spell' && e
 
 function start(kind, node) {
   let q, title;
-  if (kind === 'exam') { q = mixed(node.words, node.sentences, node.unit, 14); title = 'Проверка'; }
-  else if (kind === 'letters') { q = S.done[node.id] ? letterDrill(node.letters, LETTERS.filter(l => l.group <= node.group).map(l => l.ge), 8) : letterLesson(node); title = node.title; }
-  else if (kind === 'letter-review') { const ids = known('letter').map(i => i.slice(2)); q = letterDrill([...dueItems('letter').map(i => i.slice(2)), ...shuffle(ids)].filter((x, i, a) => a.indexOf(x) === i).slice(0, 9), ids, 9); title = 'Повторение букв'; }
+  if (kind === 'exam') { q = mixed(node.words, node.sentences, node.unit, 14); title = T('Проверка', 'Quiz'); }
+  else if (kind === 'letters') { q = S.done[node.id] ? letterDrill(node.letters, LETTERS.filter(l => l.group <= node.group).map(l => l.ge), 8) : letterLesson(node); title = T(node.title); }
+  else if (kind === 'letter-review') { const ids = known('letter').map(i => i.slice(2)); q = letterDrill([...dueItems('letter').map(i => i.slice(2)), ...shuffle(ids)].filter((x, i, a) => a.indexOf(x) === i).slice(0, 9), ids, 9); title = T('Повторение букв', 'Letter review'); }
   else if (kind === 'review') {
     const due = dueItems('word'), rest = shuffle(known('word').filter(id => !due.includes(id))), ids = [...due, ...rest].slice(0, 12);
-    q = mixed(ids, [], Math.max(...ids.map(id => WORDS[id].unit)), 12); title = 'Повторение';
-  } else { q = S.done[node.id] ? mixed(node.words, node.sentences, node.unit, 10) : newLesson(node); title = node.title; }
+    q = mixed(ids, [], Math.max(...ids.map(id => WORDS[id].unit)), 12); title = T('Повторение', 'Review');
+  } else { q = S.done[node.id] ? mixed(node.words, node.sentences, node.unit, 10) : newLesson(node); title = T(node.title); }
   L = { kind, node: node?.id || null, title, q, i: 0, total: q.length, solved: 0, right: 0, miss: 0, combo: 0, top: 0, phase: 'ask', ui: {} };
   warmUp(q.flatMap(e => [e.id, e.s !== undefined ? SENTENCES[e.s].ge : '', e.ge ? 'letter:' + e.ge : '']).filter(Boolean));
   openPlayer();
@@ -147,10 +148,10 @@ function start(kind, node) {
 function openPlayer() { document.getElementById('app').hidden = true; play.hidden = false; document.body.classList.add('busy'); hold(); renderTask(true); }
 function closePlayer() { L = null; pathLevel = null; play.hidden = true; play.innerHTML = ''; document.getElementById('app').hidden = false; document.body.classList.remove('busy'); render(); toCurrent(); }
 
-const listenButtons = key => `<button class="listen" data-a="say" data-key="${key}" aria-label="Послушать ещё раз">${ICON.sound}</button><button class="link" data-a="slow" data-key="${key}">Медленнее</button>`;
+const listenButtons = key => `<button class="listen" data-a="say" data-key="${key}" aria-label="${T('Послушать ещё раз', 'Listen again')}">${ICON.sound}</button><button class="link" data-a="slow" data-key="${key}">${T('Медленнее', 'Slower')}</button>`;
 const lit = (w, ge) => [...w].map(c => c === ge ? `<mark>${c}</mark>` : c).join('');
-const exampleWords = (ge, n) => containing(ge).slice(0, n).map(w => `<li>${say(w)}<span class="word"><span class="ge" lang="ka">${lit(w, ge)}</span>${lat(w)}</span><span>${WORDS[w].ru}</span></li>`).join('');
-const soundLabel = l => `<b class="tr">${tr(l.ge)}</b>${S.set.alphabet === 'lat' ? `<small>${l.cyr}</small>` : ''}`;
+const exampleWords = (ge, n) => containing(ge).slice(0, n).map(w => `<li>${say(w)}<span class="word"><span class="ge" lang="ka">${lit(w, ge)}</span>${lat(w)}</span><span>${mean(WORDS[w])}</span></li>`).join('');
+const soundLabel = l => `<b class="tr">${tr(l.ge)}</b>${LANG === 'ru' && S.set.alphabet === 'lat' ? `<small>${l.cyr}</small>` : ''}`;
 
 function optionList(opts, face, right) {
   const done = L.phase === 'done';
@@ -171,50 +172,50 @@ const letterTile = script => ge => script ? geo(ge) : `<span class="word"><span 
 function taskBody(e) {
   const done = L.phase === 'done';
   switch (e.t) {
-    case 'intro': { const w = WORDS[e.id]; return { ask: 'Новое слово', html: `<div class="card intro">${word(w.ge, 'big')}${say(w.ge)}<p class="mean">${w.ru}</p>${w.note ? `<p class="note">${w.note}</p>` : ''}</div>` }; }
+    case 'intro': { const w = WORDS[e.id]; return { ask: T('Новое слово', 'New word'), html: `<div class="card intro">${word(w.ge, 'big')}${say(w.ge)}<p class="mean">${mean(w)}</p>${T(w.note) ? `<p class="note">${T(w.note)}</p>` : ''}</div>` }; }
     case 'pick': {
       const w = WORDS[e.id];
-      if (e.mode === 'mean') return { ask: 'Что это значит?', html: `<div class="card">${word(w.ge, 'big')}${say(w.ge)}</div>${optionList(e.opts, o => WORDS[o].ru, e.id)}` };
-      return { ask: e.mode === 'listen' ? 'Что прозвучало?' : 'Как это по-грузински?', html: `<div class="card">${e.mode === 'listen' ? listenButtons(e.id) : `<p class="prompt">${w.ru}</p>`}</div>${optionList(e.opts, o => word(o), e.id)}` };
+      if (e.mode === 'mean') return { ask: T('Что это значит?', 'What does it mean?'), html: `<div class="card">${word(w.ge, 'big')}${say(w.ge)}</div>${optionList(e.opts, o => mean(WORDS[o]), e.id)}` };
+      return { ask: e.mode === 'listen' ? T('Что прозвучало?', 'What did you hear?') : T('Как это по-грузински?', 'How do you say it in Georgian?'), html: `<div class="card">${e.mode === 'listen' ? listenButtons(e.id) : `<p class="prompt">${mean(w)}</p>`}</div>${optionList(e.opts, o => word(o), e.id)}` };
     }
-    case 'pairs': return { ask: 'Собери пары', html: pairBoard(e.ids, e.right, id => WORDS[id].ru, id => word(id)) };
-    case 'lpairs': return { ask: 'Соедини букву и звук', html: pairBoard(e.ids, e.right, id => soundLabel(LETTER[id]), id => geo(id, 'glyph')) };
-    case 'spell': { const w = WORDS[e.id]; return { ask: e.script ? 'Напиши грузинскими буквами' : 'Собери слово', check: true, html: `<div class="card"><p class="prompt">${w.ru}</p>${e.script ? lat(w.ge) : ''}${canSpeak() ? say(w.ge) : ''}</div>${tileBoard(e.tiles, letterTile(e.script), 'letters', 'нажимай на буквы по порядку')}` }; }
-    case 'gap': { const s = SENTENCES[e.s], own = geTokens(s); return { ask: 'Какое слово пропущено?', html: `<div class="card"><p class="phrase">${own.map((w, i) => i === e.at ? `<span class="hole">${done ? word(w) : ''}</span>` : word(w)).join('')}</p><p class="mean">${s.ru}</p></div>${optionList(e.opts, o => word(o), own[e.at])}${glossLine(s)}` }; }
+    case 'pairs': return { ask: T('Собери пары', 'Match the pairs'), html: pairBoard(e.ids, e.right, id => mean(WORDS[id]), id => word(id)) };
+    case 'lpairs': return { ask: T('Соедини букву и звук', 'Match letters and sounds'), html: pairBoard(e.ids, e.right, id => soundLabel(LETTER[id]), id => geo(id, 'glyph')) };
+    case 'spell': { const w = WORDS[e.id]; return { ask: e.script ? T('Напиши грузинскими буквами', 'Write it in Georgian letters') : T('Собери слово', 'Build the word'), check: true, html: `<div class="card"><p class="prompt">${mean(w)}</p>${e.script ? lat(w.ge) : ''}${canSpeak() ? say(w.ge) : ''}</div>${tileBoard(e.tiles, letterTile(e.script), 'letters', T('нажимай на буквы по порядку', 'tap the letters in order'))}` }; }
+    case 'gap': { const s = SENTENCES[e.s], own = geTokens(s); return { ask: T('Какое слово пропущено?', 'Which word is missing?'), html: `<div class="card"><p class="phrase">${own.map((w, i) => i === e.at ? `<span class="hole">${done ? word(w) : ''}</span>` : word(w)).join('')}</p><p class="mean">${mean(s)}</p></div>${optionList(e.opts, o => word(o), own[e.at])}${glossLine(s)}` }; }
     case 'build': {
       const s = SENTENCES[e.s];
-      return e.dir === 'ge' ? { ask: 'Собери фразу', check: true, html: `<div class="card"><p class="prompt">${s.ru}</p></div>${tileBoard(e.tiles, t => word(t), '', 'нажимай на слова')}${glossLine(s)}` }
-        : { ask: 'Переведи на русский', check: true, html: `<div class="card"><p class="phrase">${geTokens(s).map(w => word(w)).join('')}</p>${say(s.ge)}</div>${tileBoard(e.tiles, t => t, '', 'нажимай на слова')}${glossLine(s)}` };
+      return e.dir === 'ge' ? { ask: T('Собери фразу', 'Build the phrase'), check: true, html: `<div class="card"><p class="prompt">${mean(s)}</p></div>${tileBoard(e.tiles, t => word(t), '', T('нажимай на слова', 'tap the words'))}${glossLine(s)}` }
+        : { ask: T('Переведи на русский', 'Translate into English'), check: true, html: `<div class="card"><p class="phrase">${geTokens(s).map(w => word(w)).join('')}</p>${say(s.ge)}</div>${tileBoard(e.tiles, t => t, '', T('нажимай на слова', 'tap the words'))}${glossLine(s)}` };
     }
-    case 'lintro': { const l = LETTER[e.ge]; return { ask: 'Новая буква', html: `<div class="card lintro"><canvas class="trace" data-ge="${l.ge}" aria-label="Буква ${l.name}, её можно обвести"></canvas><div><p class="sound">${soundLabel(l)} ${say('letter:' + l.ge)}</p><p>${l.how}</p><p class="note">Обведи букву пальцем.</p><ul class="examples">${exampleWords(l.ge, 2)}</ul></div></div>` }; }
+    case 'lintro': { const l = LETTER[e.ge]; return { ask: T('Новая буква', 'New letter'), html: `<div class="card lintro"><canvas class="trace" data-ge="${l.ge}" aria-label="${T(`Буква ${l.name}, её можно обвести`, `Letter ${l.name}, you can trace it`)}"></canvas><div><p class="sound">${soundLabel(l)} ${say('letter:' + l.ge)}</p><p>${T(l.how)}</p><p class="note">${T('Обведи букву пальцем.', 'Trace the letter with your finger.')}</p><ul class="examples">${exampleWords(l.ge, 2)}</ul></div></div>` }; }
     case 'letter': {
       const l = LETTER[e.ge];
-      if (e.mode === 'lsound') return { ask: 'Какой это звук?', html: `<div class="card">${geo(l.ge, 'huge')}</div>${optionList(e.opts, o => soundLabel(LETTER[o]), e.ge)}` };
-      return { ask: e.mode === 'lhear' ? 'Какая буква прозвучала?' : 'Найди букву', html: `<div class="card">${e.mode === 'lhear' ? listenButtons('letter:' + e.ge) : `<p class="sound xl">${soundLabel(l)}</p>`}</div>${optionList(e.opts, o => geo(o, 'glyph'), e.ge)}` };
+      if (e.mode === 'lsound') return { ask: T('Какой это звук?', 'Which sound is this?'), html: `<div class="card">${geo(l.ge, 'huge')}</div>${optionList(e.opts, o => soundLabel(LETTER[o]), e.ge)}` };
+      return { ask: e.mode === 'lhear' ? T('Какая буква прозвучала?', 'Which letter did you hear?') : T('Найди букву', 'Find the letter'), html: `<div class="card">${e.mode === 'lhear' ? listenButtons('letter:' + e.ge) : `<p class="sound xl">${soundLabel(l)}</p>`}</div>${optionList(e.opts, o => geo(o, 'glyph'), e.ge)}` };
     }
-    case 'spot': { const w = WORDS[e.id]; return { ask: 'Найди букву в слове', html: `<div class="card"><p class="sound xl">${soundLabel(LETTER[e.ge])}</p></div><div class="spot">${[...w.ge].map((c, i) => `<button data-a="spot" data-i="${i}" ${done ? 'disabled' : ''} class="${done ? c === e.ge ? 'good' : i === L.ui.picked ? 'wrong' : 'dim' : ''}">${geo(c, 'glyph')}</button>`).join('')}</div><p class="gloss">${lat(w.ge)}, ${w.ru}</p>` }; }
-    case 'read': return { ask: 'Прочитай слово', html: `<div class="card">${geo(e.id, 'huge word-size')}</div>${optionList(e.opts, o => lat(o), e.id)}` };
+    case 'spot': { const w = WORDS[e.id]; return { ask: T('Найди букву в слове', 'Find the letter in the word'), html: `<div class="card"><p class="sound xl">${soundLabel(LETTER[e.ge])}</p></div><div class="spot">${[...w.ge].map((c, i) => `<button data-a="spot" data-i="${i}" ${done ? 'disabled' : ''} class="${done ? c === e.ge ? 'good' : i === L.ui.picked ? 'wrong' : 'dim' : ''}">${geo(c, 'glyph')}</button>`).join('')}</div><p class="gloss">${lat(w.ge)}, ${mean(w)}</p>` }; }
+    case 'read': return { ask: T('Прочитай слово', 'Read the word'), html: `<div class="card">${geo(e.id, 'huge word-size')}</div>${optionList(e.opts, o => lat(o), e.id)}` };
   }
 }
-const glossLine = s => s.gloss ? `<p class="gloss">${s.gloss.split('·').map(g => { const [ge, ru] = g.split(':'); return `${lat(ge.trim())} ${geo(ge.trim())} ${ru.trim()}`; }).join('<br>')}</p>` : '';
+const glossLine = s => s.gloss.length ? `<p class="gloss">${s.gloss.map(([ge, ...m]) => `${lat(ge)} ${geo(ge)} ${T(m)}`).join('<br>')}</p>` : '';
 function solution(e) {
-  if (e.s !== undefined) { const s = SENTENCES[e.s]; return { ge: s.ge, ru: s.ru, key: s.ge }; }
-  if (e.ge) { const l = LETTER[e.ge]; return { ge: l.ge, ru: `звук «${l.cyr}»`, key: 'letter:' + l.ge }; }
-  return WORDS[e.id] ? { ge: e.id, ru: WORDS[e.id].ru, key: e.id } : null;
+  if (e.s !== undefined) { const s = SENTENCES[e.s]; return { ge: s.ge, mean: mean(s), key: s.ge }; }
+  if (e.ge) { const l = LETTER[e.ge]; return { ge: l.ge, mean: T(`звук «${l.cyr}»`, `the sound “${l.lat}”`), key: 'letter:' + l.ge }; }
+  return WORDS[e.id] ? { ge: e.id, mean: mean(WORDS[e.id]), key: e.id } : null;
 }
-const PRAISE = [['სწორია', 'верно'], ['ძალიან კარგი', 'очень хорошо'], ['ყოჩაღ', 'молодец'], ['შესანიშნავი', 'отлично']];
+const PRAISE = [['სწორია', ['верно', 'right']], ['ძალიან კარგი', ['очень хорошо', 'very good']], ['ყოჩაღ', ['молодец', 'well done']], ['შესანიშნავი', ['отлично', 'excellent']]];
 
 function renderTask(fresh) {
   const e = L.q[L.i], body = taskBody(e), done = L.phase === 'done', sol = done ? solution(e) : null;
   const berries = Array.from({ length: L.total }, (_, i) => `<i class="${i < L.solved ? 'on' : ''}"></i>`).join('');
   const intro = e.t === 'intro' || e.t === 'lintro';
-  play.innerHTML = `<header class="bar"><button class="icon" data-a="quit" aria-label="Выйти из урока">${ICON.close}</button>
-      <div class="berries" role="progressbar" aria-valuemin="0" aria-valuemax="${L.total}" aria-valuenow="${Math.min(L.solved, L.total)}" aria-label="Пройдено">${berries}</div>
-      <b class="combo">${L.kind === 'exam' ? `Ошибки: ${L.miss} из ${EXAM_MISTAKES}` : L.combo > 2 ? `${L.combo} подряд` : ''}</b></header>
+  play.innerHTML = `<header class="bar"><button class="icon" data-a="quit" aria-label="${T('Выйти из урока', 'Leave the lesson')}">${ICON.close}</button>
+      <div class="berries" role="progressbar" aria-valuemin="0" aria-valuemax="${L.total}" aria-valuenow="${Math.min(L.solved, L.total)}" aria-label="${T('Пройдено', 'Progress')}">${berries}</div>
+      <b class="combo">${L.kind === 'exam' ? T(`Ошибки: ${L.miss} из ${EXAM_MISTAKES}`, `Mistakes: ${L.miss} of ${EXAM_MISTAKES}`) : L.combo > 2 ? `${L.combo} ${T('подряд', 'in a row')}` : ''}</b></header>
     <section class="task${fresh ? ' in' : ''}"><h1>${body.ask}</h1>${body.html}</section>
-    <footer class="${done ? L.ok ? 'ok' : 'no' : ''}"><div>${done ? `<div class="verdict" role="alert"><strong>${L.ok ? `${lat(PRAISE[L.praise][0])} ${geo(PRAISE[L.praise][0])} <small>${PRAISE[L.praise][1]}</small>` : 'Пока нет. Вот как правильно:'}</strong>
-        ${sol ? `<p>${L.order ? 'Обычный порядок: ' : ''}${lat(sol.ge)} ${geo(sol.ge)} <span>${sol.ru}</span></p>` : ''}</div>` : e.opts || e.t === 'spot' ? '<button class="ghost" data-a="skip">Не знаю</button>' : ''}
-      ${done || intro ? '<button class="main" data-a="next">Дальше</button>' : body.check ? `<button class="main" data-a="check" ${L.ui.built.length ? '' : 'disabled'}>Проверить</button>` : ''}</div></footer>`;
+    <footer class="${done ? L.ok ? 'ok' : 'no' : ''}"><div>${done ? `<div class="verdict" role="alert"><strong>${L.ok ? `${lat(PRAISE[L.praise][0])} ${geo(PRAISE[L.praise][0])} <small>${T(PRAISE[L.praise][1])}</small>` : T('Пока нет. Вот как правильно:', 'Not yet. Here is the right answer:')}</strong>
+        ${sol ? `<p>${L.order ? T('Обычный порядок: ', 'Usual order: ') : ''}${lat(sol.ge)} ${geo(sol.ge)} <span>${sol.mean}</span></p>` : ''}</div>` : e.opts || e.t === 'spot' ? `<button class="ghost" data-a="skip">${T('Не знаю', "I don't know")}</button>` : ''}
+      ${done || intro ? `<button class="main" data-a="next">${T('Дальше', 'Continue')}</button>` : body.check ? `<button class="main" data-a="check" ${L.ui.built.length ? '' : 'disabled'}>${T('Проверить', 'Check')}</button>` : ''}</div></footer>`;
   play.querySelectorAll('canvas.trace').forEach(mountTrace);
   if (fresh) { if (e.t === 'intro' || e.mode === 'listen') speak(e.id); else if (e.t === 'lintro' || e.mode === 'lhear') speak('letter:' + e.ge); }
 }
@@ -243,9 +244,9 @@ function finish(ok) {
   S.best.combo = Math.max(S.best.combo, L.top);
   const lines = [];
   if (ok) {
-    lines.push([L.kind === 'exam' ? 'Проверка сдана' : review ? 'Повторение' : 'Урок пройден', L.kind === 'exam' ? 25 : review ? 12 : S.done[L.node] ? 8 : 15]);
-    if (perfect) lines.push(['Ни одной ошибки', 5]);
-    if (L.top >= 10) lines.push([`${L.top} верных подряд`, 3]);
+    lines.push([L.kind === 'exam' ? T('Проверка сдана', 'Quiz passed') : review ? T('Повторение', 'Review') : T('Урок пройден', 'Lesson finished'), L.kind === 'exam' ? 25 : review ? 12 : S.done[L.node] ? 8 : 15]);
+    if (perfect) lines.push([T('Ни одной ошибки', 'No mistakes'), 5]);
+    if (L.top >= 10) lines.push([T(`${L.top} верных подряд`, `${L.top} right in a row`), 3]);
     if (L.kind === 'exam') for (const n of NODES.slice(0, NODES.indexOf(node))) { // passing early settles everything above
       S.done[n.id] ||= 1; for (const w of n.words) S.items[w] ||= { b: 2, n: 1, t: Date.now() };
     }
@@ -253,18 +254,18 @@ function finish(ok) {
   const xp = lines.reduce((t, l) => t + l[1], 0), was = today().xp || 0;
   const won = ok ? book({ xp, node, fields: { right: L.right, lessons: review ? 0 : 1, perfect: perfect ? 1 : 0, review: review ? 1 : 0 } }) : (save(), { medals: [], level: 0 });
   ok ? sfx.win() : sfx.bad(); if (ok) { buzz([15, 60, 15, 60, 40]); navigator.storage?.persist?.().catch(() => {}); }
-  results({ ok, xp, lines, won, was, title: ok ? L.kind === 'exam' ? 'Проверка сдана!' : perfect ? 'Без единой ошибки!' : 'Готово!' : 'Пока не сдано' });
+  results({ ok, xp, lines, won, was, title: ok ? L.kind === 'exam' ? T('Проверка сдана!', 'Quiz passed!') : perfect ? T('Без единой ошибки!', 'Not a single mistake!') : T('Готово!', 'Done!') : T('Пока не сдано', 'Not passed yet') });
 }
 function results({ ok, xp, lines, won, was, title }) {
   const now = today().xp || 0, goal = S.set.goal, s = streak();
   L = null;
   play.innerHTML = `<section class="results">${jug(now / goal, was / goal)}<div><h1>${title}</h1>
-    ${ok ? `<p class="gain">+${xp} <small>${plural(xp, 'очко', 'очка', 'очков')}</small></p><ul class="sum">${lines.map(([t, n]) => `<li><span>${t}</span><b>+${n}</b></li>`).join('')}</ul>
-      <p>${now >= goal ? 'Кувшин сегодня полон.' : `В кувшине ${now} из ${goal} на сегодня.`} Подряд: ${days(s)}.</p>` : `<p>Ошибок больше ${EXAM_MISTAKES}. Повтори уроки раздела и возвращайся, попыток сколько угодно.</p>`}
-    ${won.level ? `<p class="won"><img src="img/node-now.webp" alt=""><span><b>Уровень ${won.level}: ${levelName(won.level)}</b>Новое звание за накопленные очки</span></p>` : ''}
-    ${won.medals.map(a => `<p class="won"><img src="img/badge-${a.id}.webp" alt=""><span><b>${a.name}</b>${a.text}</span></p>`).join('')}
-    ${ok && !hosted && !installed() && Object.keys(S.done).length === 3 ? '<p class="hint">Чтобы игра была под рукой, добавь её на экран телефона: «Награды», внизу «На экран телефона».</p>' : ''}
-    <button class="main" data-a="close">Продолжить</button></div></section>`;
+    ${ok ? `<p class="gain">+${xp} <small>${plural(xp, 'point')}</small></p><ul class="sum">${lines.map(([t, n]) => `<li><span>${t}</span><b>+${n}</b></li>`).join('')}</ul>
+      <p>${now >= goal ? T('Кувшин сегодня полон.', "Today's jug is full.") : T(`В кувшине ${now} из ${goal} на сегодня.`, `The jug holds ${now} of ${goal} for today.`)} ${T(`Подряд: ${counted(s, 'day')}.`, `Streak: ${counted(s, 'day')}.`)}</p>` : `<p>${T(`Ошибок больше ${EXAM_MISTAKES}. Повтори уроки раздела и возвращайся, попыток сколько угодно.`, `More than ${EXAM_MISTAKES} mistakes. Repeat the lessons of this unit and come back, you can try as often as you like.`)}</p>`}
+    ${won.level ? `<p class="won"><img src="img/node-now.webp" alt=""><span><b>${T('Уровень', 'Level')} ${won.level}: ${levelName(won.level)}</b>${T('Новое звание за накопленные очки', 'A new title for the points you earned')}</span></p>` : ''}
+    ${won.medals.map(a => `<p class="won"><img src="img/badge-${a.id}.webp" alt=""><span><b>${T(a.name)}</b>${T(a.text)}</span></p>`).join('')}
+    ${ok && !hosted && !installed() && Object.keys(S.done).length === 3 ? `<p class="hint">${T('Чтобы игра была под рукой, добавь её на экран телефона: «Награды», внизу «На экран телефона».', 'To keep the game at hand, add it to your phone: Awards, then “On your home screen” at the bottom.')}</p>` : ''}
+    <button class="main" data-a="close">${T('Продолжить', 'Continue')}</button></div></section>`;
   play.scrollTop = 0;
   play.querySelector('.main').focus({ preventScroll: true });
 }
@@ -275,7 +276,7 @@ function act(a, el) {
   if (a === 'close') return closePlayer();
   if (!L) return;
   const e = L.q[L.i];
-  if (a === 'quit') return openSheet(`<h2>Выйти из урока?</h2><p>Ответы по словам сохранятся, но сам урок придётся начать заново.</p><div class="row"><button class="main" data-a="dismiss">Остаться</button><button class="ghost" data-a="leave">Выйти</button></div>`);
+  if (a === 'quit') return openSheet(`<h2>${T('Выйти из урока?', 'Leave the lesson?')}</h2><p>${T('Ответы по словам сохранятся, но сам урок придётся начать заново.', 'Your answers are saved, but the lesson will start over.')}</p><div class="row"><button class="main" data-a="dismiss">${T('Остаться', 'Stay')}</button><button class="ghost" data-a="leave">${T('Выйти', 'Leave')}</button></div>`);
   if (a === 'next') return L.phase === 'done' || /intro$/.test(e.t) ? next() : undefined;
   if (L.phase === 'done') return;
   if (a === 'pick') { L.ui.picked = +el.dataset.i; return answer(e.opts[L.ui.picked] === (e.t === 'gap' ? geTokens(SENTENCES[e.s])[e.at] : e.t === 'letter' ? e.ge : e.id)); }
@@ -287,9 +288,9 @@ function act(a, el) {
     const got = L.ui.built.map(i => e.tiles[i]);
     if (e.t === 'spell') return answer(got.join('') === e.id);
     const want = tokens(SENTENCES[e.s], e.dir), exact = got.join(' ') === want.join(' ');
-    // Word order is free in both languages, so a different order counts, with a note on the usual one.
+    // Word order is loose, so a different order counts, with a note on the usual one.
     const same = [...got].sort().join(' ') === [...want].sort().join(' ');
-    L.order = same && !exact && e.dir === 'ge';
+    L.order = same && !exact && (e.dir === 'ge' || LANG === 'en');
     return answer(same);
   }
   if (a === 'pair') {

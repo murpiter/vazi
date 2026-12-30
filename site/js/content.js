@@ -4,61 +4,61 @@
 // ---------- Letters ----------
 // [letter, latin, cyrillic, name, how it sounds, group]
 const LETTERS = [
-  ['ა', 'a', 'а', 'an', 'Как русское «а».', 0],
-  ['ბ', 'b', 'б', 'ban', 'Как «б».', 1],
-  ['გ', 'g', 'г', 'gan', 'Как «г» в слове «год».', 1],
-  ['დ', 'd', 'д', 'don', 'Как «д».', 1],
-  ['ე', 'e', 'э', 'en', 'Как «э» в слове «это».', 0],
-  ['ვ', 'v', 'в', 'vin', 'Как «в».', 2],
-  ['ზ', 'z', 'з', 'zen', 'Как «з».', 2],
-  ['თ', 't', 'т', 'tan', '«Т» с лёгким выдохом, почти «тх».', 3],
-  ['ი', 'i', 'и', 'in', 'Как «и».', 0],
-  ['კ', "k'", "к'", "k'an", 'Отрывистое «к» без выдоха, со смычкой в горле.', 3],
-  ['ლ', 'l', 'л', 'las', 'Как «л», чуть мягче русского твёрдого.', 1],
-  ['მ', 'm', 'м', 'man', 'Как «м».', 1],
-  ['ნ', 'n', 'н', 'nar', 'Как «н».', 1],
-  ['ო', 'o', 'о', 'on', 'Чёткое «о», в «а» никогда не превращается.', 0],
-  ['პ', "p'", "п'", "p'ar", 'Отрывистое «п» без выдоха.', 3],
-  ['ჟ', 'zh', 'ж', 'zhan', 'Как «ж». Встречается редко.', 5],
-  ['რ', 'r', 'р', 'rae', 'Как «р».', 2],
-  ['ს', 's', 'с', 'san', 'Как «с».', 2],
-  ['ტ', "t'", "т'", "t'ar", 'Отрывистое «т» без выдоха.', 3],
-  ['უ', 'u', 'у', 'un', 'Как «у».', 0],
-  ['ფ', 'p', 'п', 'par', '«П» с выдохом, почти «пх». Не «ф»!', 3],
-  ['ქ', 'k', 'к', 'kan', '«К» с выдохом, почти «кх».', 3],
-  ['ღ', 'gh', 'гх', 'ghan', 'Звонкое «г» с хрипом, как в «ага» по-южному.', 5],
-  ['ყ', "q'", "къ", "q'ar", 'Самый знаменитый звук: резкое «к» очень глубоко в горле.', 5],
-  ['შ', 'sh', 'ш', 'shin', 'Как «ш», чуть мягче.', 2],
-  ['ჩ', 'ch', 'ч', 'chin', 'Как «ч» с выдохом.', 4],
-  ['ც', 'ts', 'ц', 'tsan', 'Как «ц» с выдохом.', 4],
-  ['ძ', 'dz', 'дз', 'dzil', 'Слитное «дз».', 4],
-  ['წ', "ts'", "ц'", "ts'il", 'Отрывистое «ц» без выдоха.', 4],
-  ['ჭ', "ch'", "ч'", "ch'ar", 'Отрывистое «ч» без выдоха, твёрдое.', 4],
-  ['ხ', 'kh', 'х', 'khan', 'Как «х», но с хрипом.', 5],
-  ['ჯ', 'j', 'дж', 'jan', 'Слитное «дж».', 5],
-  ['ჰ', 'h', 'h', 'hae', 'Лёгкий выдох, как английское h. Встречается редко.', 5]
+  ['ა', 'a', 'а', 'an', ['Как русское «а».', "Like “a” in “father”."], 0],
+  ['ბ', 'b', 'б', 'ban', ['Как «б».', "Like “b”."], 1],
+  ['გ', 'g', 'г', 'gan', ['Как «г» в слове «год».', "Like “g” in “go”."], 1],
+  ['დ', 'd', 'д', 'don', ['Как «д».', "Like “d”."], 1],
+  ['ე', 'e', 'э', 'en', ['Как «э» в слове «это».', "Like “e” in “bed”."], 0],
+  ['ვ', 'v', 'в', 'vin', ['Как «в».', "Like “v”."], 2],
+  ['ზ', 'z', 'з', 'zen', ['Как «з».', "Like “z”."], 2],
+  ['თ', 't', 'т', 'tan', ['«Т» с лёгким выдохом, почти «тх».', "“T” with a puff of air, as in “top”."], 3],
+  ['ი', 'i', 'и', 'in', ['Как «и».', "Like “ee” in “see”, but shorter."], 0],
+  ['კ', "k'", "к'", "k'an", ['Отрывистое «к» без выдоха, со смычкой в горле.', "A sharp “k” with no puff of air, clicked off in the throat."], 3],
+  ['ლ', 'l', 'л', 'las', ['Как «л», чуть мягче русского твёрдого.', "Like “l” in “let”."], 1],
+  ['მ', 'm', 'м', 'man', ['Как «м».', "Like “m”."], 1],
+  ['ნ', 'n', 'н', 'nar', ['Как «н».', "Like “n”."], 1],
+  ['ო', 'o', 'о', 'on', ['Чёткое «о», в «а» никогда не превращается.', "Like “o” in “more”, short and clear."], 0],
+  ['პ', "p'", "п'", "p'ar", ['Отрывистое «п» без выдоха.', "A sharp “p” with no puff of air."], 3],
+  ['ჟ', 'zh', 'ж', 'zhan', ['Как «ж». Встречается редко.', "Like “s” in “pleasure”. Rare."], 5],
+  ['რ', 'r', 'р', 'rae', ['Как «р».', "A rolled “r”, tapped with the tip of the tongue."], 2],
+  ['ს', 's', 'с', 'san', ['Как «с».', "Like “s”."], 2],
+  ['ტ', "t'", "т'", "t'ar", ['Отрывистое «т» без выдоха.', "A sharp “t” with no puff of air."], 3],
+  ['უ', 'u', 'у', 'un', ['Как «у».', "Like “oo” in “boot”, but shorter."], 0],
+  ['ფ', 'p', 'п', 'par', ['«П» с выдохом, почти «пх». Не «ф»!', "“P” with a puff of air, as in “pot”. Never “f”!"], 3],
+  ['ქ', 'k', 'к', 'kan', ['«К» с выдохом, почти «кх».', "“K” with a puff of air, as in “kit”."], 3],
+  ['ღ', 'gh', 'гх', 'ghan', ['Звонкое «г» с хрипом, как в «ага» по-южному.', "A voiced, gargled “g”, close to the French “r”."], 5],
+  ['ყ', "q'", "къ", "q'ar", ['Самый знаменитый звук: резкое «к» очень глубоко в горле.', "The most famous sound of all: a sharp “k” made very deep in the throat."], 5],
+  ['შ', 'sh', 'ш', 'shin', ['Как «ш», чуть мягче.', "Like “sh”."], 2],
+  ['ჩ', 'ch', 'ч', 'chin', ['Как «ч» с выдохом.', "Like “ch” in “chair”, with a puff of air."], 4],
+  ['ც', 'ts', 'ц', 'tsan', ['Как «ц» с выдохом.', "Like “ts” in “cats”, with a puff of air."], 4],
+  ['ძ', 'dz', 'дз', 'dzil', ['Слитное «дз».', "Like “ds” in “beds”, said as one sound."], 4],
+  ['წ', "ts'", "ц'", "ts'il", ['Отрывистое «ц» без выдоха.', "A sharp “ts” with no puff of air."], 4],
+  ['ჭ', "ch'", "ч'", "ch'ar", ['Отрывистое «ч» без выдоха, твёрдое.', "A sharp, hard “ch” with no puff of air."], 4],
+  ['ხ', 'kh', 'х', 'khan', ['Как «х», но с хрипом.', "Like “ch” in the Scottish “loch”."], 5],
+  ['ჯ', 'j', 'дж', 'jan', ['Слитное «дж».', "Like “j” in “jam”."], 5],
+  ['ჰ', 'h', 'h', 'hae', ['Лёгкий выдох, как английское h. Встречается редко.', "A light “h”, as in “hat”. Rare."], 5]
 ].map(([ge, lat, cyr, name, how, group]) => ({ ge, lat, cyr, name, how, group }));
 const LETTER = Object.fromEntries(LETTERS.map(l => [l.ge, l]));
 const LETTER_GROUPS = [
-  { name: 'Пять гласных', text: 'Их всего пять, и каждая всегда звучит одинаково.' },
-  { name: 'Знакомые звуки', text: 'Б, г, д, л, м, н звучат почти как в русском.' },
-  { name: 'В, з, р, с, ш', text: 'Ещё пять простых согласных.' },
-  { name: 'С выдохом и без', text: 'К, п и т бывают двух видов. Апостроф в транслите значит «отрывисто, без выдоха».' },
-  { name: 'Ч, ц и дз', text: 'Тот же принцип: с выдохом и отрывисто.' },
-  { name: 'Горные звуки', text: 'Глубокие и редкие. Здесь живёт знаменитое q\'.' }
+  { name: ['Пять гласных', "Five vowels"], text: ['Их всего пять, и каждая всегда звучит одинаково.', "There are only five, and each always sounds the same."] },
+  { name: ['Знакомые звуки', "Familiar sounds"], text: ['Б, г, д, л, м, н звучат почти как в русском.', "B, g, d, l, m, n sound almost as in English."] },
+  { name: ['В, з, р, с, ш', "V, z, r, s, sh"], text: ['Ещё пять простых согласных.', "Five more simple consonants."] },
+  { name: ['С выдохом и без', "With and without air"], text: ['К, п и т бывают двух видов. Апостроф в транслите значит «отрывисто, без выдоха».', "K, p and t come in two kinds. An apostrophe in the transliteration means “sharp, with no puff of air”."] },
+  { name: ['Ч, ц и дз', "Ch, ts and dz"], text: ['Тот же принцип: с выдохом и отрывисто.', "The same idea: with a puff of air and without."] },
+  { name: ['Горные звуки', "Mountain sounds"], text: ['Глубокие и редкие. Здесь живёт знаменитое q\'.', "Deep and rare. The famous q' lives here."] }
 ];
 
 // ---------- Words and sentences ----------
-// word: [georgian, russian, note?]   sentence: [georgian, russian, gloss of unseen forms?]
+// word: [georgian, russian, note?]   sentence: [georgian, russian, gloss of unseen forms?]   The English side is in english.js, in the same order.
 const LEVELS = [
-  { name: 'Первые слова', text: 'Самое простое и самое частое', units: 'u1 u2 u3 w01 u4 u5 u6 u8 w02 w03' },
-  { name: 'Каждый день', text: 'Дела, еда, покупки, время', units: 'u7 u9 w04 w06 w07 w18 w05 w10 w08' },
-  { name: 'Живая речь', text: 'Люди, чувства, учёба и работа', units: 'w11 w12 w36 w39 w25 w09 w13 w14 w15' },
-  { name: 'В дороге', text: 'Города, страны, море и горы', units: 'w17 w19 w29 w27 w28 w31 w32 w34 u10' },
-  { name: 'Дом и двор', text: 'Хозяйство, звери, сад, праздники', units: 'w22 w37 w16 w20 w21 w30 u11 w26 w33' },
-  { name: 'Мастерская', text: 'Искусство, вещи, книги, сам язык', units: 'w23 w24 w35 w40 w38 w53 w47 w46 w51' },
-  { name: 'Большие темы', text: 'Общество, наука, вера, история', units: 'w41 w42 w43 w44 w45 w52 w48 w49 w50' },
-  { name: 'Редкие слова', text: 'Старый быт, сказки, поэзия', units: 'u12 w54 w55 w57 w60 w56 w58 w59 w61 w62' }
+  { name: ['Первые слова', "First words"], text: ['Самое простое и самое частое', "The simplest and most common"], units: 'u1 u2 u3 w01 u4 u5 u6 u8 w02 w03' },
+  { name: ['Каждый день', "Every day"], text: ['Дела, еда, покупки, время', "Chores, food, shopping, time"], units: 'u7 u9 w04 w06 w07 w18 w05 w10 w08' },
+  { name: ['Живая речь', "Live speech"], text: ['Люди, чувства, учёба и работа', "People, feelings, study and work"], units: 'w11 w12 w36 w39 w25 w09 w13 w14 w15' },
+  { name: ['В дороге', "On the road"], text: ['Города, страны, море и горы', "Cities, countries, sea and mountains"], units: 'w17 w19 w29 w27 w28 w31 w32 w34 u10' },
+  { name: ['Дом и двор', "House and yard"], text: ['Хозяйство, звери, сад, праздники', "Household, animals, garden, holidays"], units: 'w22 w37 w16 w20 w21 w30 u11 w26 w33' },
+  { name: ['Мастерская', "The workshop"], text: ['Искусство, вещи, книги, сам язык', "Art, things, books, language itself"], units: 'w23 w24 w35 w40 w38 w53 w47 w46 w51' },
+  { name: ['Большие темы', "Big topics"], text: ['Общество, наука, вера, история', "Society, science, faith, history"], units: 'w41 w42 w43 w44 w45 w52 w48 w49 w50' },
+  { name: ['Редкие слова', "Rare words"], text: ['Старый быт, сказки, поэзия', "Old customs, tales, poetry"], units: 'u12 w54 w55 w57 w60 w56 w58 w59 w61 w62' }
 ];
 const FIRST_UNITS = [
   { id: 'u1', title: 'Привет и спасибо', place: 'Казбеги', img: 'peaks',
@@ -120,7 +120,7 @@ const FIRST_UNITS = [
     ],
     sentences: [['მე არ ვიცი', 'Я не знаю'], ['არ მესმის', 'Не понимаю'], ['თბილისში ვცხოვრობ', 'Живу в Тбилиси', 'თბილისში: в Тбилиси'], ['სახლში მივდივარ', 'Иду домой', 'სახლში: домой, в дом'], ['ღვინოს ვსვამ', 'Пью вино', 'ღვინოს: вино (кого, что)'], ['წიგნს ვკითხულობ', 'Читаю книгу', 'წიგნს: книгу'], ['ქართულს ვსწავლობ', 'Учу грузинский', 'ქართულს: грузинский (кого, что)'], ['მიყვარს საქართველო', 'Люблю Грузию']] },
   { id: 'u8', title: 'Какой он', place: 'Самцхе', img: 'hills',
-    tip: 'Прилагательное стоит перед словом и не меняется по родам: didi sakhli, «большой дом», didi eklesia, «большая церковь».',
+    tip: 'Прилагательное стоит перед словом и не меняется по родам: didi sakhli, «большой дом», didi ek\'lesia, «большая церковь».',
     lessons: [
       ['Большой и малый', [['დიდი', 'большой'], ['პატარა', 'маленький'], ['კარგი', 'хороший'], ['ცუდი', 'плохой'], ['ახალი', 'новый'], ['ძველი', 'старый (о вещах)']]],
       ['Краски', [['წითელი', 'красный'], ['თეთრი', 'белый'], ['შავი', 'чёрный'], ['ყვითელი', 'жёлтый'], ['მწვანე', 'зелёный'], ['ლურჯი', 'синий']]],
@@ -175,15 +175,20 @@ const WORDS = {};      // id -> word; the id is the Georgian spelling, so progre
 const SENTENCES = [];
 const NODES = [];      // the path, top to bottom
 UNITS.forEach((u, ui) => {
+  const en = ENGLISH[u.id];
+  for (const k of ['title', 'place', 'tip']) u[k] = [u[k], en[k]];
   u.nodes = u.lessons.map(([title, words], li) => {
-    const ids = words.map(([ge, ru, note]) => {
-      WORDS[ge] ||= { id: ge, ge, ru, note: note || '', unit: ui, level: u.level };
+    const [enTitle, enWords] = en.lessons[li], ids = words.map(([ge, ru, note], wi) => {
+      const [enMean, enNote] = [enWords[wi]].flat();
+      WORDS[ge] ||= { id: ge, ge, ru, en: enMean, note: [note || '', enNote || ''], unit: ui, level: u.level };
       return ge;
     });
-    return { id: `${u.id}-l${li + 1}`, kind: 'lesson', unit: ui, title, words: ids };
+    return { id: `${u.id}-l${li + 1}`, kind: 'lesson', unit: ui, title: [title, enTitle], words: ids };
   });
-  u.sentences = u.sentences.map(([ge, ru, gloss]) => {
-    const s = { ge, ru, gloss: gloss || '', unit: ui, i: SENTENCES.length };
+  u.sentences = u.sentences.map(([ge, ru, gloss], si) => {
+    const [enText, enGloss] = [en.sentences[si]].flat(1);
+    // gloss: [form, russian, english] for each word form the player has not met
+    const s = { ge, ru, en: enText, gloss: (gloss || '').split('·').filter(Boolean).map((g, k) => [...g.split(':').map(x => x.trim()), enGloss?.[k]]), unit: ui, i: SENTENCES.length };
     SENTENCES.push(s);
     return s.i;
   });
@@ -195,7 +200,7 @@ UNITS.forEach((u, ui) => {
     const last = u.nodes.reduce((m, n, k) => n.words.some(w => uses(SENTENCES[i].ge, w)) ? k : m, 0);
     u.nodes[last].sentences.push(i);
   }
-  u.nodes.push({ id: `${u.id}-x`, kind: 'exam', unit: ui, title: 'Проверка', words: u.words, sentences: u.sentences });
+  u.nodes.push({ id: `${u.id}-x`, kind: 'exam', unit: ui, title: ['Проверка', 'Quiz'], words: u.words, sentences: u.sentences });
   NODES.push(...u.nodes);
 });
 const LETTER_NODES = LETTER_GROUPS.map((g, i) => ({ id: `abc-${i + 1}`, kind: 'letters', group: i, title: g.name, letters: LETTERS.filter(l => l.group === i).map(l => l.ge) }));

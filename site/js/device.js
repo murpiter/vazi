@@ -27,22 +27,22 @@ addEventListener('beforeinstallprompt', ev => { ev.preventDefault(); installProm
 addEventListener('appinstalled', () => { installPrompt = null; if (!L) render(); });
 if (!hosted && 'serviceWorker' in navigator && isSecureContext) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 
-const installHow = () => installPrompt ? '<button class="ghost" data-a="install">Установить</button>'
-  : isApple ? '<p>В Safari нажми «Поделиться», затем «На экран „Домой“». Так игра откроется как приложение, а прогресс не сотрётся.</p>'
-    : '<p>В меню браузера выбери «Установить приложение» или «Добавить на главный экран».</p>';
+const installHow = () => installPrompt ? `<button class="ghost" data-a="install">${T('Установить', 'Install')}</button>`
+  : isApple ? `<p>${T('В Safari нажми «Поделиться», затем «На экран „Домой“». Так игра откроется как приложение, а прогресс не сотрётся.', 'In Safari tap Share, then “Add to Home Screen”. The game will open like an app, and your progress will be safe.')}</p>`
+    : `<p>${T('В меню браузера выбери «Установить приложение» или «Добавить на главный экран».', 'In the browser menu choose “Install app” or “Add to Home screen”.')}</p>`;
 function deviceSettings() {
   if (hosted) return '';
-  const load = { idle: '<button class="ghost" data-a="offline">Скачать всё, 21 МБ</button>', loading: '<p id="offline-state">Скачиваю…</p>', ready: '<p>Всё скачано, можно играть без интернета.</p>', error: '<p>Скачалось не всё. Проверь интернет и попробуй ещё раз.</p><button class="ghost" data-a="offline">Попробовать ещё раз</button>' }[offline];
-  return `${installed() ? '' : `<div class="install"><h3>На экран телефона</h3>${installHow()}</div>`}
-    ${'caches' in window ? `<div class="install"><h3>Без интернета</h3>${load}</div>` : ''}
-    <div class="install"><h3>Перенести прогресс</h3><p>Сохрани файл на одном устройстве и открой его здесь же на другом.</p><button class="ghost" data-a="export">Сохранить файл</button><button class="ghost" data-a="import">Открыть файл</button></div>`;
+  const load = { idle: `<button class="ghost" data-a="offline">${T('Скачать всё, 21 МБ', 'Download all, 21 MB')}</button>`, loading: `<p id="offline-state">${T('Скачиваю…', 'Downloading…')}</p>`, ready: `<p>${T('Всё скачано, можно играть без интернета.', 'Everything is downloaded, you can play offline.')}</p>`, error: `<p>${T('Скачалось не всё. Проверь интернет и попробуй ещё раз.', 'Some files did not download. Check your connection and try again.')}</p><button class="ghost" data-a="offline">${T('Попробовать ещё раз', 'Try again')}</button>` }[offline];
+  return `${installed() ? '' : `<div class="install"><h3>${T('На экран телефона', 'On your home screen')}</h3>${installHow()}</div>`}
+    ${'caches' in window ? `<div class="install"><h3>${T('Без интернета', 'Offline')}</h3>${load}</div>` : ''}
+    <div class="install"><h3>${T('Перенести прогресс', 'Move your progress')}</h3><p>${T('Сохрани файл на одном устройстве и открой его здесь же на другом.', 'Save a file on one device and open it here on the other.')}</p><button class="ghost" data-a="export">${T('Сохранить файл', 'Save a file')}</button><button class="ghost" data-a="import">${T('Открыть файл', 'Open a file')}</button></div>`;
 }
 async function saveOffline() {
   offline = 'loading'; render();
   try {
     const files = await (await fetch('files.json')).json(), cache = await caches.open('vazi-media');
     let left = files.length;
-    const worker = async () => { for (let f; (f = files.pop());) { if (!await cache.match(f)) { const r = await fetch(f); if (!r.ok) throw new Error(f); await cache.put(f, r); } left--; const el = $('offline-state'); if (el) el.textContent = `Осталось файлов: ${left}`; } };
+    const worker = async () => { for (let f; (f = files.pop());) { if (!await cache.match(f)) { const r = await fetch(f); if (!r.ok) throw new Error(f); await cache.put(f, r); } left--; const el = $('offline-state'); if (el) el.textContent = `${T('Осталось файлов', 'Files left')}: ${left}`; } };
     await Promise.all([worker(), worker(), worker(), worker()]);
     offline = 'ready';
   } catch { offline = 'error'; }
@@ -59,12 +59,12 @@ async function exportProgress() {
 function importProgress() {
   const input = Object.assign(document.createElement('input'), { type: 'file', accept: '.json,application/json' });
   input.onchange = async () => {
-    const note = (h, t) => openSheet(`<h2>${h}</h2><p>${t}</p><div class="row"><button class="main" data-a="dismiss">Понятно</button></div>`);
+    const note = (h, t) => openSheet(`<h2>${h}</h2><p>${t}</p><div class="row"><button class="main" data-a="dismiss">${T('Понятно', 'Got it')}</button></div>`);
     try {
       const raw = JSON.parse(await input.files[0].text());
       if (!raw?.items || !raw?.done) throw new Error('not a save');
-      S = merge(S, clean(raw)); save(); render(); note('Прогресс добавлен', `Знакомых слов теперь: ${known('word').length}.`);
-    } catch { note('Не получилось', 'Это не похоже на файл с прогрессом «Вази».'); }
+      S = merge(S, clean(raw)); save(); render(); note(T('Прогресс добавлен', 'Progress added'), `${T('Знакомых слов теперь', 'Words you know now')}: ${known('word').length}.`);
+    } catch { note(T('Не получилось', 'That did not work'), T('Это не похоже на файл с прогрессом «Вази».', 'This does not look like a Vazi progress file.')); }
   };
   input.click();
 }

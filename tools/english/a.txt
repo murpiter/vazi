@@ -1,0 +1,263 @@
+@u1 | Hello and thank you | Kazbegi | Stress in Georgian is light, so every syllable sounds almost equal. Each letter always makes one and the same sound.
+- Hello: hello # From the same root as “victory”: the greeting wishes you one.; yes; no; thank you; goodbye # Literally “until we meet”.
+- How are you: hello (in reply) # The answer to gamarjoba.; how are you; well, fine; sorry; please (I ask you)
+- Good morning: good morning # Literally “morning of peace”.; good evening; good night; yes (polite) # Say k'i to friends, diakh to elders and strangers.; you're welcome
+> Hello, how are you?
+> Fine, thank you
+> Yes, please
+> No, thank you
+> Good morning, how are you?
+> Thank you and goodbye | and
+@u2 | Me, you, this | Gergeti | Georgian has no gender: is means “he”, “she” and “it”. There are no words for “a” and “the” either.
+- Who is who: I, me; you; he, she, it; we; you (plural or polite)
+- Questions: this; what; who; where; here; there
+- To be: is; am; are (you); not; and; very
+> What is this?
+> Who is this?
+> Where are you?
+> I am here
+> He is there
+> He is not here
+> You and I
+> Very well
+@u3 | Family | Svaneti | A short “is” sticks to the end of a word as the letter -a: deda, “mom”, deda-a, “this is mom”. Svan towers were built by families, one tower for each clan.
+- Closest: mom; dad # Yes, mama is dad, and mom is deda.; brother; little sister # Plain “sister” is da, exactly like the word for “and”.; son or daughter; family
+- People: grandmother; grandfather; woman; man; child; friend
+- My name is: my; your; name; my name is; your name is; person, human
+> This is my mom
+> This is my brother
+> My name is Ana | Ana
+> What is your name?
+> Who is this man?
+> Is this your friend?
+> My family is here
+> My grandmother and grandfather
+@w01 | Little words | Mtskheta | Live speech falls apart without these. Da, “and”, joins words just as in English, and magram, “but”, opens an objection.
+- Links: but; or; if; that (linking word); because; also
+- Questions: why; when; how; which; from where; whose
+- All and nobody: everyone, all; everything; nothing; nobody; someone; something
+- Already and still: already; more, still; first, for now; only; almost; again
+- Answers: of course # Literally “what is there to say”.; possible, may I; probably; really? indeed; true, that's right; come on, well then
+> Why not?
+> Everyone is here
+> Not yet
+> Of course, yes
+> Everything is fine
+> Someone is here
+@u4 | Food | Imereti | To ask for something, name it and add minda, “I want”: ts'q'ali minda, “I want water”.
+- On the table: water; bread; cheese; wine; khachapuri, cheese bread # The word p'uri, “bread”, hides inside.; meat
+- Breakfast: tea; coffee; milk; fish; fruit; apple
+- I want: I want; I have; tasty; I'm hungry; I'm thirsty; bill, check
+> I want water
+> I want coffee
+> Bread and cheese
+> The wine is very tasty
+> What do you want? | you want
+> The bill, please
+> Where is the khachapuri?
+> I'm hungry and thirsty
+@u5 | Numbers and money | Samegrelo | After a number the word stays singular: khuti vashli, literally “five apple”.
+- From 1 to 5: one; two; three; four; five
+- From 6 to 10: six; seven; eight; nine; ten
+- Bigger numbers: twenty; hundred; thousand; half; how many, how much; lari
+- At the market: price; money; cheap; expensive; a little, few; a lot, many
+> How much does it cost? | costs
+> Two coffees, please
+> This is expensive
+> I want five apples
+> A lot of money
+> How many lari?
+> A little water, please
+> I have ten lari
+@u6 | City | Tbilisi | Georgian puts “in” at the end of the word, as -shi: tbilisi, “Tbilisi”, tbilisshi, “in Tbilisi”.
+- Streets: city; street; house; shop; market; church
+- Getting around: car; bus; train; road, way; station; airport
+- Which way: to the right; to the left; straight ahead; near; far; bridge
+> Where is the station?
+> The shop is near
+> The church is far
+> This is my house
+> To the right and straight ahead
+> Where is the market?
+> Tbilisi is my city | Tbilisi
+@u8 | What is it like | Samtskhe | An adjective stands before the word, just as in English: didi sakhli, “big house”, didi ek'lesia, “big church”.
+- Big and small: big; small; good; bad; new; old (of things)
+- Colors: red; white; black; yellow; green; blue
+- How it feels: beautiful; hot; cold; sweet; tall, high; difficult
+> Red wine
+> I want white wine
+> This is a small house
+> The coffee is hot
+> The water is cold
+> Georgian is not difficult | Georgian
+> A very beautiful city
+> An old church
+@w02 | Body | Borjomi | To say that something hurts, add mt'k'iva: tavi mt'k'iva, “I have a headache”, literally “head hurts me”.
+- Head: head; eye; ear; nose; mouth; tooth
+- Arms and legs: hand, arm; finger; shoulder; foot, leg; knee; elbow
+- Face: hair; face; forehead; cheek; lip; eyebrow
+- Inside: heart; blood; bone; skin; belly; back (of the body)
+- Details: neck; throat; chest (of the body); nail (on a finger); chin; eyelash
+> My head hurts | hurts me
+> A big heart
+> A beautiful face
+> Black hair and white skin
+> My throat hurts a lot
+@w03 | My home | Sighnaghi | Almost every old Tbilisi courtyard has an aivani, a carved wooden balcony.
+- Rooms: room; kitchen; bedroom; bathroom; toilet; balcony
+- Walls: door; window; wall; floor; ceiling; roof
+- Furniture: table; chair; bed; cupboard, wardrobe; sofa; rug, carpet
+- Things: key; mirror; lamp; pillow; blanket; towel
+- Around: floor (storey); stairs; yard; apartment; neighbor; address
+> Where is the key?
+> The window is big
+> My room is small
+> The balcony is very beautiful
+> This is my neighbor
+@u7 | What I do | Kartli | A v- at the start of a verb often means “I”: vch'am, “I eat”, vsvam, “I drink”, vts'er, “I write”.
+- All the time: I go; I eat; I drink; I see; I love
+- Learning: I know; I understand, I hear; I speak; I read; I write; I study, I learn
+- Living: I work; I live; I sleep; I think; I look for; I can
+- Georgia: Georgia # Literally “land of the Kartvelians”, as Georgians call themselves.; Georgian (language); book; language, tongue; word
+> I don't know
+> I don't understand
+> I live in Tbilisi | in Tbilisi
+> I'm going home | home, to the house
+> I drink wine | wine (as object)
+> I'm reading a book | book (as object)
+> I'm learning Georgian | Georgian (as object)
+> I love Georgia
+@u9 | Time and weather | Racha | K'vira is both “week” and “Sunday”. To ask the time, say romeli saatia?
+- When: today; tomorrow; yesterday; now; then, later; every day
+- Counting time: day; week; month; year; hour, clock; time
+- Weather: sun; rain; snow; wind; sky; weather
+- Seasons: spring (season); summer; autumn; winter; morning; night
+> The weather is good today
+> It will rain tomorrow | will be
+> What time is it? | which
+> I don't have time
+> There was snow yesterday | was
+> Winter is cold
+> I'm going home now
+> I study Georgian every day
+@w04 | My day | Dusheti | Nearly all these verbs begin with v- because they are about “me”. Drop the v- and you get “you”: vak'eteb, “I do”, ak'eteb, “you do”.
+- Morning: I wake up; I get up; I wash (myself); I get dressed; I have breakfast; I go out
+- Chores: I do, I make; I cook, I prepare; I wash (clothes, dishes); I tidy up; I buy; I sell
+- In my hands: I take; I give; I bring; I put; I open; I close
+- Talking: I tell (someone); I ask (a question); I answer; I call, I phone; I listen; I wait
+- Evening: I come back; I rest; I watch; I play; I fall asleep; I sing
+> What are you doing? | what (as object) · you do
+> I'm coming back home
+> I listen to music | music (as object)
+> I work every day
+> I'm resting today
+@w06 | In the kitchen | Telavi | Breakfast is sauzme, lunch is sadili, dinner is vakhshami. A real feast, supra, can break out at any hour.
+- Dishes: plate; spoon; fork; knife; cup; bottle
+- Stove: pot; frying pan; kettle; fridge; oven; stove
+- Shelf: salt; sugar; pepper; oil (for cooking); butter; flour
+- Through the day: breakfast; lunch; dinner; soup; salad; pastry, cake
+- From the fridge: egg; matsoni, yogurt; sour cream; honey; jam; rice
+> Breakfast is ready | ready
+> Tea without sugar, please | of sugar · without
+> Honey is sweet
+> Lunch was tasty
+> I want hot soup
+@w07 | Fruit and vegetables | Gori | To ask a price at the market: k'ilo ra ghirs?, “how much is a kilo?”
+- Vegetables: potato; tomato; cucumber; onion; garlic; carrot
+- More vegetables: eggplant; cabbage; beet; spinach; beans, lobio; corn
+- From the orchard: pear; peach; apricot; plum; sour cherry; sweet cherry
+- From the south: lemon; orange; banana; tangerine; pomegranate; fig
+- Sweet things: strawberry; watermelon; melon; persimmon; raspberry; cilantro
+> This peach is sweet
+> How much is a kilo? | kilogram
+> I want two pomegranates
+> The watermelon is big
+> Tomato and cucumber, please
+@w18 | At the café | Batumi | Uk'atsravad, “excuse me”, works for calling a waiter, squeezing through a crowd or stopping a passer-by.
+- Ordering: menu; order (in a café); free, vacant; occupied, busy; place, seat; drink
+- Drinks: beer; chacha, grape vodka; juice; lemonade; mineral water; ice cream
+- Taste: spicy, hot; sour; bitter; salty (with salt); appetizing; raw
+- Asking again: just a minute; slowly; quickly; once more; repeat; help me
+- Politely: excuse me; nice to meet you; congratulations; thank you (more formal); good luck, all the best; until next time
+> Excuse me, is this seat free?
+> Once more, please
+> One beer, please
+> I don't want it spicy
+> Slowly, please
+@w05 | Clothes | Akhaltsikhe | Pekhsatsmeli, “footwear”, is pekhi, “foot”, plus “something to put on”. T'ansatsmeli, “clothes”, is built the same way from t'ani, “body”.
+- Basics: clothes; shirt; trousers; dress; skirt; T-shirt
+- For the cold: jacket; coat; sweater; hat; scarf; glove
+- On your feet: shoes, footwear; boot; sock; slipper; belt; button
+- Jewelry: ring (for a finger), seal; earring; necklace; bracelet; glasses; umbrella
+- With you: pocket; bag; wallet; size; fabric; colorful, in color
+> A red dress
+> This hat is mine
+> Where are the glasses?
+> I want black shoes
+> This size is small
+@w10 | Shopping | Zugdidi | Three words next to the name of a thing are enough for shopping: minda, “I want”, mch'irdeba, “I need”, momts'ons, “I like”.
+- Where to go: supermarket; pharmacy; bakery; bank; post office; bookshop
+- Checkout: card (bank); cash; small change; receipt; discount; free of charge
+- How much: kilogram; liter; piece, item; slice, chunk; pair; box
+- In the shop: open; closed; line, queue; basket; bag (from a shop), park; gift
+- Choosing: I pay; I spend; I choose; I change; I need; I like
+> The shop is open
+> I like this
+> I need a bag
+> The bank is closed
+> I have a gift
+@w08 | Calendar | Manglisi | Days are counted from Saturday, shabati: orshabati has “two” in it and is Monday, samshabati “three”, Tuesday, otkhshabati “four”, khutshabati “five”.
+- Days of the week: Monday; Tuesday; Wednesday; Thursday; Friday; Saturday
+- Half a year: January; February; March; April; May; June
+- The other half: July; August; September; October; November; December
+- Clock: minute; second (of time); noon; midnight; evening; birthday
+- Earlier and later: the day after tomorrow; the day before yesterday; early; late; soon; sometimes
+> Today is Monday
+> Tomorrow is Saturday
+> It's already late
+> My birthday is in May | in May
+> It will be summer soon
+@w11 | What people are like | Khevsureti | The adjective goes before the word: k'etili bich'i, “a kind boy”. At the end of a phrase it takes on -a, “is”: is k'etilia, “he is kind”.
+- Kind and mean: kind; evil, mean; smart; stupid; brave; cowardly
+- Mood: cheerful; sad; calm; angry; proud; shy
+- Looks: young; old man, old; strong; weak; fat; thin (of a person)
+- At work: lazy; hard-working; honest; polite; rude; stingy
+- In life: rich; poor; happy; famous; lonely; tired
+> He is very kind
+> I am happy
+> My dog is smart | dog
+> I am tired today
+> A cheerful child
+@w12 | Feelings | Abastumani | In Georgian a feeling comes to you: m- at the start means “me”. Mtsiva, “I'm cold”, meshinia, “I'm scared”.
+- What there is: joy; fear; anger; shame; pride; doubt
+- About me: I'm glad; I'm scared; I'm ashamed; I'm hurt, offended; I'm surprised; I miss you
+- In the body: I'm cold; I'm hot; it hurts me; I'm sleepy; I'm in a hurry; I remember
+- Strongly: I hate; I believe; I laugh; I cry; I smile; I'm nervous
+- On the face: smile; tear; laughter; kiss; hug; wish, desire
+> I'm very glad
+> I miss you
+> Don't be afraid | don't · you are scared
+> I don't remember
+> A beautiful smile
+@w36 | When and where | Samtskhe | With “never” a second “not” may be added or left out: arasodes vagvianeb and arasodes ar vagvianeb mean the same.
+- How often: always; never; often; rarely; at times; constantly
+- Where: everywhere; nowhere; somewhere; from afar; outside; inside
+- Which side: above, upstairs; below, downstairs; in front, ahead; behind; next to, nearby; in the middle
+- How: together; separately; alone; suddenly; gradually; at once
+- How much: enough; exactly; approximately; especially; in general; anyway, still
+> Always together
+> I'm never late | I'm late
+> It's cold outside | it's cold
+> I live alone
+> I love it anyway
+@w39 | Big numbers | Saguramo | Georgians count in twenties: ormotsi, “forty”, is “two times twenty”, and otkhmotsdaati, “ninety”, is “four twenties and ten”.
+- From 11 to 16: eleven; twelve; thirteen; fourteen; fifteen; sixteen
+- Up to fifty: seventeen; eighteen; nineteen; thirty; forty; fifty
+- Up to a million: sixty; seventy; eighty; ninety; million; zero
+- In order: first (in order); second (in order); third (in order); fourth; fifth; last
+- Shares: more, over; less; one third; quarter; percent; quantity
+> Thirty lari
+> The first lesson | lesson
+> The last bus
+> This is my second house
+> Forty minutes

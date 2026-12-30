@@ -3,13 +3,13 @@ const { chromium } = require('playwright'), fs = require('fs'), os = require('os
 const url = process.argv[2]; let bad = 0;
 const ok = (name, v, more = '') => { if (!v) bad++; console.log(v ? 'ok  ' : 'FAIL', name, more); };
 (async () => {
-  const b = await chromium.launch(), c = await b.newContext({ viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true, acceptDownloads: true }), p = await c.newPage(), errors = [];
+  const b = await chromium.launch(), c = await b.newContext({ locale: process.env.UI === 'en' ? 'en-US' : 'ru-RU', viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true, acceptDownloads: true }), p = await c.newPage(), errors = [];
   p.on('pageerror', e => errors.push(e.message));
   await p.goto('about:blank'); await p.goto(url); await p.waitForFunction('typeof voiceIndex !== "undefined" && voiceIndex'); await p.evaluate('navigator.serviceWorker.ready.then(() => 1)');
   const wait = ms => p.waitForTimeout(ms), state = () => p.evaluate(`({ playing: !document.getElementById('play').hidden, sheet: $('sheet').open, text: $('sheet').textContent.slice(0, 20), tab })`);
   // The Back button
   await p.tap('.node.now'); await wait(300); ok('tap opens a lesson', (await state()).playing);
-  await p.goBack(); await wait(300); let s = await state(); ok('Back asks before leaving a lesson', s.playing && s.sheet && /Выйти/.test(s.text), JSON.stringify(s));
+  await p.goBack(); await wait(300); let s = await state(); ok('Back asks before leaving a lesson', s.playing && s.sheet && /Выйти|Leave/.test(s.text), JSON.stringify(s));
   await p.goBack(); await wait(300); s = await state(); ok('Back again closes the question', s.playing && !s.sheet, JSON.stringify(s));
   await p.tap('[data-a=quit]'); await wait(300); await p.tap('[data-a=leave]'); await wait(300); ok('leaving works', !(await state()).playing);
   await p.tap('.tipbtn'); await wait(300); await p.goBack(); await wait(300); s = await state(); ok('Back closes a sheet and stays in the game', !s.sheet && p.url().startsWith(url), p.url());

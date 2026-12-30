@@ -10,7 +10,7 @@ const num = v => Number.isFinite(+v) ? Math.max(0, +v) : 0;
 const obj = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
 const isItem = id => !!WORDS[id] || (id.startsWith('L:') && !!LETTER[id.slice(2)]);
 
-const emptyState = () => ({ reset: 0, started: 0, days: {}, done: {}, items: {}, ach: {}, best: { combo: 0, streak: 0 }, set: { ...DEFAULTS }, setAt: 0 });
+const emptyState = () => ({ reset: 0, started: 0, days: {}, done: {}, items: {}, ach: {}, best: { combo: 0, streak: 0 }, set: { ...DEFAULTS, lang: firstLang() }, setAt: 0 });
 
 // Coerces anything loaded from storage into a well-formed state.
 function clean(raw) {
@@ -27,6 +27,7 @@ function clean(raw) {
   const q = obj(r.set);
   if ([15, 30, 50, 80].includes(q.goal)) s.set.goal = q.goal;
   for (const k of ['sound', 'voice']) if (typeof q[k] === 'boolean') s.set[k] = q[k];
+  if (LANGS.includes(q.lang)) s.set.lang = q.lang; else if (s.started) s.set.lang = 'ru'; // saves from before English existed
   if (['lat', 'cyr'].includes(q.alphabet)) s.set.alphabet = q.alphabet;
   if (['tr', 'ge'].includes(q.lead)) s.set.lead = q.lead;
   return s;
@@ -48,7 +49,8 @@ function merge(a, b) {
     for (const k in s.ach) m.ach[k] = Math.min(m.ach[k] || Infinity, s.ach[k]);
     for (const k in m.best) m.best[k] = Math.max(m.best[k], s.best[k]);
   }
-  const newer = a.setAt >= b.setAt ? a : b;
+  // Same age: the copy with progress wins, then a fixed order, so that two devices never keep overwriting each other.
+  const newer = a.setAt !== b.setAt ? (a.setAt > b.setAt ? a : b) : !a.started !== !b.started ? (a.started ? a : b) : canonical(a.set) >= canonical(b.set) ? a : b;
   m.set = { ...newer.set }; m.setAt = newer.setAt;
   return m;
 }
@@ -59,26 +61,26 @@ const known = kind => Object.keys(S.items).filter(id => (kind === 'letter') === 
 const total = field => Object.values(S.days).reduce((t, d) => t + (d[field] || 0), 0);
 const passed = unit => S.done[`${unit}-x`] ? 1 : 0;
 const levelUnits = n => UNITS.filter(u => u.level === n - 1);
-const levelBadge = (id, n) => ({ id, name: LEVELS[n - 1].name, text: `Сдать все проверки уровня ${n}`, of: levelUnits(n).length, val: () => levelUnits(n).reduce((t, u) => t + passed(u.id), 0) });
+const levelBadge = (id, n) => ({ id, name: LEVELS[n - 1].name, text: [`Сдать все проверки уровня ${n}`, `Pass every quiz of level ${n}`], of: levelUnits(n).length, val: () => levelUnits(n).reduce((t, u) => t + passed(u.id), 0) });
 const ACHIEVEMENTS = [
-  { id: 'first', name: 'Первая вершина', text: 'Пройти первый урок', of: 1, val: () => Object.keys(S.done).length },
-  { id: 'grape', name: 'Гроздь', text: 'Узнать 25 слов', of: 25, val: () => known('word').length },
-  { id: 'vine', name: 'Лоза', text: 'Узнать 100 слов', of: 100, val: () => known('word').length },
-  { id: 'jug', name: 'Полный квеври', text: 'Узнать 200 слов', of: 200, val: () => known('word').length },
-  { id: 'crow', name: 'Важная птица', text: 'Узнать 500 слов', of: 500, val: () => known('word').length },
-  { id: 'fish', name: 'Богатый улов', text: 'Узнать 1000 слов', of: 1000, val: () => known('word').length },
-  { id: 'crescent', name: 'Лестница на луну', text: 'Узнать 2000 слов', of: 2000, val: () => known('word').length },
-  { id: 'letter-a', name: 'Пять гласных', text: 'Узнать первые 5 букв', of: 5, val: () => known('letter').length },
-  { id: 'letter-q', name: 'Горный звук', text: 'Познакомиться с буквой q\'', of: 1, val: () => S.items['L:ყ'] ? 1 : 0 },
-  { id: 'letters', name: 'Весь алфавит', text: 'Узнать все 33 буквы', of: 33, val: () => known('letter').length },
-  { id: 'sun3', name: 'Три солнца', text: 'Заниматься 3 дня подряд', of: 3, val: () => S.best.streak },
-  { id: 'sun7', name: 'Солнечная неделя', text: 'Заниматься 7 дней подряд', of: 7, val: () => S.best.streak },
-  { id: 'moon', name: 'Лунный месяц', text: 'Заниматься 30 дней подряд', of: 30, val: () => S.best.streak },
-  { id: 'bird', name: 'Лёгкий полёт', text: 'Пройти урок без ошибок', of: 1, val: () => total('perfect') },
-  { id: 'fire', name: 'В огне', text: '15 верных ответов подряд', of: 15, val: () => S.best.combo },
-  { id: 'heart', name: 'Запало в душу', text: 'Довести 20 слов до полной прочности', of: 20, val: () => known('word').filter(i => S.items[i].b >= 5).length },
-  { id: 'bread', name: 'Хачапури', text: 'Сдать проверку про еду', of: 1, val: () => passed('u4') },
-  { id: 'glass', name: 'Тамада', text: 'Сдать проверку про вино и застолье', of: 1, val: () => passed('u11') },
+  { id: 'first', name: ['Первая вершина', "First peak"], text: ['Пройти первый урок', "Finish your first lesson"], of: 1, val: () => Object.keys(S.done).length },
+  { id: 'grape', name: ['Гроздь', "Bunch of grapes"], text: ['Узнать 25 слов', "Meet 25 words"], of: 25, val: () => known('word').length },
+  { id: 'vine', name: ['Лоза', "Grapevine"], text: ['Узнать 100 слов', "Meet 100 words"], of: 100, val: () => known('word').length },
+  { id: 'jug', name: ['Полный квеври', "Full kvevri"], text: ['Узнать 200 слов', "Meet 200 words"], of: 200, val: () => known('word').length },
+  { id: 'crow', name: ['Важная птица', "Big bird"], text: ['Узнать 500 слов', "Meet 500 words"], of: 500, val: () => known('word').length },
+  { id: 'fish', name: ['Богатый улов', "A good catch"], text: ['Узнать 1000 слов', "Meet 1000 words"], of: 1000, val: () => known('word').length },
+  { id: 'crescent', name: ['Лестница на луну', "Ladder to the moon"], text: ['Узнать 2000 слов', "Meet 2000 words"], of: 2000, val: () => known('word').length },
+  { id: 'letter-a', name: ['Пять гласных', "Five vowels"], text: ['Узнать первые 5 букв', "Meet your first 5 letters"], of: 5, val: () => known('letter').length },
+  { id: 'letter-q', name: ['Горный звук', "Mountain sound"], text: ['Познакомиться с буквой q\'', "Meet the letter q'"], of: 1, val: () => S.items['L:ყ'] ? 1 : 0 },
+  { id: 'letters', name: ['Весь алфавит', "Whole alphabet"], text: ['Узнать все 33 буквы', "Meet all 33 letters"], of: 33, val: () => known('letter').length },
+  { id: 'sun3', name: ['Три солнца', "Three suns"], text: ['Заниматься 3 дня подряд', "Practice 3 days in a row"], of: 3, val: () => S.best.streak },
+  { id: 'sun7', name: ['Солнечная неделя', "Sunny week"], text: ['Заниматься 7 дней подряд', "Practice 7 days in a row"], of: 7, val: () => S.best.streak },
+  { id: 'moon', name: ['Лунный месяц', "Moon month"], text: ['Заниматься 30 дней подряд', "Practice 30 days in a row"], of: 30, val: () => S.best.streak },
+  { id: 'bird', name: ['Лёгкий полёт', "Light flight"], text: ['Пройти урок без ошибок', "Finish a lesson with no mistakes"], of: 1, val: () => total('perfect') },
+  { id: 'fire', name: ['В огне', "On fire"], text: ['15 верных ответов подряд', "15 right answers in a row"], of: 15, val: () => S.best.combo },
+  { id: 'heart', name: ['Запало в душу', "Learned by heart"], text: ['Довести 20 слов до полной прочности', "Bring 20 words to full strength"], of: 20, val: () => known('word').filter(i => S.items[i].b >= 5).length },
+  { id: 'bread', name: ['Хачапури', "Khachapuri"], text: ['Сдать проверку про еду', "Pass the food quiz"], of: 1, val: () => passed('u4') },
+  { id: 'glass', name: ['Тамада', "Tamada"], text: ['Сдать проверку про вино и застолье', "Pass the quiz on wine and feasting"], of: 1, val: () => passed('u11') },
   levelBadge('church', 1), levelBadge('tower', 2), levelBadge('horn', 3), levelBadge('loco', 4),
   levelBadge('donkey', 5), levelBadge('man', 6), levelBadge('clock', 7), levelBadge('angel', 8)
 ];
@@ -132,8 +134,8 @@ const today = () => S.days[dayKey()] ||= {};
 const totalXp = () => total('xp');
 const levelStart = n => 40 * n * (n - 1); // level 2 at 80, level 3 at 240, level 4 at 480...
 function level(xp = totalXp()) { let n = 1; while (xp >= levelStart(n + 1)) n++; return n; }
-const LEVEL_NAMES = ['Гость', 'Путник', 'Сосед', 'Друг дома', 'Виноградарь', 'Винодел', 'Горец', 'Хозяин стола', 'Тамада', 'Легенда'];
-const levelName = n => LEVEL_NAMES[Math.min(n, LEVEL_NAMES.length) - 1];
+const LEVEL_NAMES = [['Гость', 'Guest'], ['Путник', 'Wayfarer'], ['Сосед', 'Neighbor'], ['Друг дома', 'Friend of the house'], ['Виноградарь', 'Vine grower'], ['Винодел', 'Winemaker'], ['Горец', 'Highlander'], ['Хозяин стола', 'Host of the table'], ['Тамада', 'Tamada'], ['Легенда', 'Legend']];
+const levelName = n => T(LEVEL_NAMES[Math.min(n, LEVEL_NAMES.length) - 1]);
 
 function streak() {
   const active = k => (S.days[k]?.xp || 0) > 0;

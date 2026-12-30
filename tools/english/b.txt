@@ -1,0 +1,221 @@
+@w25 | Relatives | Mestia | Georgian has two kinds of aunt: deida is your mother's sister, mamida your father's. The word da, “sister”, hides in both.
+- Close ones: husband; wife; parent; grandchild; uncle; aunt (mother's sister)
+- Further away: aunt (father's sister); cousin (uncle's child); mother-in-law (husband's mother); son-in-law; daughter-in-law; godparent
+- By age: boy, guy; girl; baby; teenager; twin; ancestor
+- Wedding: wedding; bride; groom; marriage; divorce; childhood
+- About me: surname; age; relative; people, folk; generation; life (way of living)
+> This is my husband
+> The wedding is tomorrow
+> What is your surname? | you have
+> My aunt lives in Tbilisi | lives
+> This boy is my relative
+@w09 | Jobs | Rustavi | The prefix me- often means “the one who does it”: tevzi, “fish”, metevze, “fisherman”.
+- Helping: doctor; nurse; teacher; student; pupil; driver
+- Trade and food: cook, chef; waiter; shop assistant; customer; baker; hairdresser
+- By hand: builder; engineer; repairman, craftsman; electrician; firefighter; police officer
+- Creative: actor; singer; writer; poet; dancer; journalist
+- Law, science, open air: lawyer; scientist; gardener; fisherman; hunter; shepherd
+> My dad is a doctor
+> She is a teacher
+> Where do you work? | you work
+> The driver is here
+> I am a student
+@w13 | Studying | Kutaisi | Georgian has an alphabet of its own, anbani, named after its first two letters, ani and bani.
+- Places to study: school; university; class; lesson; exam; grade, sign
+- In the backpack: notebook; pen; pencil; ruler; eraser; blackboard
+- In class: question; answer; mistake; rule; example; assignment, task
+- Text: dictionary; page; letter (of the alphabet); sentence; text; alphabet
+- Subjects: mathematics; history; geography; biology; chemistry; physics
+> I have a question
+> This is a mistake
+> The Georgian alphabet is beautiful
+> I have an exam tomorrow
+> I don't know the answer
+@w14 | Work | Poti | Samushao is work as a place or a thing to do. Mushaoba, working as a process, comes later.
+- Who is around: job, work; office; boss; co-worker; colleague; meeting
+- On the desk: computer; telephone; paper; document; signature; printer
+- Terms: salary; vacation; contract; experience; profession; career
+- The task: plan; goal, aim; result; problem; decision; idea
+- From start to end: beginning; end; break; deadline; responsibility; success
+> I have a new job
+> The meeting is tomorrow
+> This is a good idea
+> There is no problem
+> My boss is kind
+@w15 | Health | Tskaltubo | Sitskhe is both the heat outside and a patient's fever: sitskhe makvs, “I have a fever”.
+- What's wrong: health; sick, patient; pain; heat, fever; cough; runny nose
+- Help: hospital; medicine; pill; needle, injection; prescription, recipe; ambulance
+- Inside: lung; liver; stomach; kidney; brain; muscle
+- Troubles: wound; flu; allergy; fracture; weakness; insomnia
+- Getting better: treatment; surgery, operation; vitamin; diet; rest; sleep
+> I need a doctor
+> I have a fever
+> Is the pharmacy near?
+> The medicine is bitter | is bitter
+> I need rest
+@w17 | Travel | Vardzia | Vardzia is a whole city carved into a cliff in the 12th century, under Queen Tamar.
+- Packing: journey, travel; ticket; passport; luggage; map; suitcase
+- Where to go: hotel; restaurant; museum; theater; cinema; fortress, prison
+- Around town: center; square (in a city); building; monument; fountain; neighborhood
+- By what: airplane; ship; taxi; metro; bicycle; stop (for a bus)
+- Points of the compass: north; south; east; west; border; corner
+> Where is the hotel?
+> How much is a ticket?
+> The museum is closed
+> This is an old fortress
+> Is the stop far?
+@w19 | On the move | “The Cuckoo”, the Borjomi–Bakuriani train | A tiny prefix changes direction: mivdivar, “I go there”, movdivar, “I come here”, avdivar, “up”, chavdivar, “down”.
+- There and back: I come; I enter; I go up; I go down; I cross; I walk around
+- On the spot: I stand; I sit; I lie, I'm lying down; I stop (myself); I spin; I sit down
+- Faster: I run; I jump; I swim; I dance; I fly; I fall
+- With force: I throw; I catch; I pull, I smoke; I push; I hide; I find
+- From start to finish: I lose; I begin; I finish; I continue; I try; I manage
+> I'm sitting here
+> I swim in the sea | in the sea
+> I dance well
+> I can't find the key | key (as object) · can't
+> I start tomorrow
+@w29 | Behind the wheel | Ananuri | Satsobi, “traffic jam”, comes from the word for plugging something up. The cork in a bottle is a satsobi too.
+- Car: steering wheel; wheel; engine; brake; fuel; gasoline
+- Road: traffic light; intersection; sidewalk; tunnel; traffic jam, cork; fine, penalty
+- Other transport: motorcycle; truck; boat; helicopter; marshrutka, minibus; cable car
+- On the way: passenger; driver's license; accident, crash; parking; distance; kilometer
+- Driving: I drive; I travel; I'm late; I'm rushing; I turn; I stop (something)
+> A big traffic jam
+> I drive a car | car (as object)
+> Where is the cable car?
+> I'm not rushing
+> I'm late, sorry
+@w27 | Countries | Colchis | Names of countries often end in -eti: ruseti, somkheti, esp'aneti. Georgia itself is sakartvelo.
+- Neighbors: Russia; Ukraine; Armenia; Azerbaijan; Turkey; Iran
+- Europe: France; Germany; Italy; Spain; Poland; Greece
+- Further: England; America; China; Japan; India; Egypt
+- Parts of the world: Europe; Asia; Africa; Caucasus; ocean; continent
+- A country: country; capital city # Literally “mother city”.; flag; anthem; embassy; visa
+> Georgia is a small country
+> Tbilisi is the capital
+> Where are you from?
+> Italy is a beautiful country
+> Do I need a visa?
+@w28 | Peoples and languages | Imereti | A person and a language have different names: kartveli, “a Georgian”, but kartuli, “the Georgian language”.
+- Peoples: Georgian (person); Russian (person); Ukrainian; Armenian; Turk; Jew
+- More peoples: Frenchman; German (person); Englishman; American; Spaniard; Italian
+- Languages: Russian (language); English (language); French (language); German (language); Turkish; Spanish (language)
+- From which region: Megrelian; Svan; Kakhetian; Imeretian; Gurian; Adjarian
+- Locals and guests: foreigner; tourist; citizen; nationality; culture; hospitality
+> I am a tourist
+> Do you know English? | you know
+> He is a Svan
+> Georgian culture is ancient
+> I speak Russian | Russian (as object)
+@w31 | Sea | Gonio | The Black Sea means just the same in Georgian: shavi, “black”, zghva, “sea”.
+- Shore: wave; coast, seaside; beach; island; shore, riverbank; bay
+- Ships: port; lighthouse; sail; anchor; captain; sailor
+- Under water: dolphin; shark; whale; crab; jellyfish; starfish
+- What it's like: pearl; underwater; deep; stormy, rough; seagull; foam
+- On holiday: swimsuit; suntan; arrival; departure; brackish, salty; Batumi
+> The Black Sea is deep | sea
+> Batumi is by the sea | by the sea
+> A big wave
+> The seagull is white
+> The beach is near
+@w32 | On the map | Javakheti | Kakheti, Svaneti, Imereti: the ending -eti means “land”, just as in the names of countries.
+- Water: lake; swamp; stream; spring (water); ravine; valley
+- Landscape: desert; volcano; cave; hill; mountain pass; slope
+- Places: Tbilisi # From tbili, “warm”, because of the hot springs.; Kutaisi; Mtskheta; Kakheti; Svaneti; Adjara
+- Forces of nature: earthquake; flood; avalanche; drought; fire (disaster); landslide
+- The land: region; territory; path, trail; climate; ridge; nature reserve
+> The lake is cold
+> Mtskheta is an old city
+> The spring is here
+> Kakheti is beautiful
+> The path is narrow | is narrow
+@w34 | Inside the city | Shavteli Street, Tbilisi | Old Tbilisi lives in its courtyards: ezo is “yard”, sadarbazo “entrance hall”, sardapi “basement”.
+- News: newspaper; magazine; news; article; advertisement; interview
+- More places: library; circus; zoo; swimming pool; fair; public garden
+- Outskirts: avenue of trees; cemetery; factory; warehouse; bus station; ruins
+- The building: elevator; entrance hall; basement; attic; post, pole; armchair
+- Street people: resident; mayor; passer-by; beggar; watchman; street sweeper
+> The elevator doesn't work | works
+> The library is closed
+> The pool is deep
+> I'm reading a newspaper | newspaper (as object)
+> An interesting article | interesting
+@u10 | Mountains and animals | Tusheti | -shi means “in” and -ze means “on”: t'q'eshi, “in the forest”, k'ldeze, “on the rock”.
+- Open space: mountain; river; sea; forest; tree; flower
+- Animals: bird; dog; cat; horse; bear; wolf; eagle
+- High up: rock, cliff; gorge; peak; waterfall; tower; glacier; fog
+> The mountain is high
+> The river is cold
+> A bear lives in the forest | in the forest · lives
+> A big white dog
+> The tower stands on a rock | on a rock · stands
+> The sea is far
+> There is snow in the mountains | in the mountains
+> I see the peak | peak (as object)
+@w22 | Household | Sagarejo | When something breaks, say ar mushaobs, “it doesn't work”: onk'ani ar mushaobs, “the tap doesn't work”.
+- Fixing: hammer; saw; nail (metal); axe; scissors; glue
+- Washing: rope; thread; soap; shampoo; toothbrush; comb
+- Cleaning: broom; garbage; bucket; vacuum cleaner; washing machine; iron (for clothes)
+- Keeping warm: candle; matches; fireplace; firewood; shelf; curtain
+- Water and light: tap; sink; shower; heating; electricity, current; repair, renovation
+> The tap doesn't work
+> Where is the soap?
+> The fireplace is warm | is warm
+> I have a candle
+> I want a new curtain
+@w37 | Describing things | Guria | Many shades are built from a thing plus peri, “color”: vardisperi, “color of a rose”, tsisperi, “color of the sky”, q'avisperi, “color of coffee”.
+- Pairs: clean; dirty; full; empty; long; short
+- Sizes: wide; narrow; low; thick; thin, fine; flat
+- Speed and sound: fast; slow; loud; quiet; important; useful
+- Shades: gray; brown; pink; purple; orange (color); light blue
+- In essence: simple; easy; dangerous; strange; ordinary; different
+> The glass is empty | glass
+> The room is clean
+> The road is long
+> This is very important
+> A light blue eye
+@w16 | Sky and earth | Bakuriani | An old folk song says: the sun is my mother, the moon is my father, and the little stars are my sisters and brothers.
+- Bad weather: cloud; lightning; thunder; storm; hail; ice
+- Warm and cold: warmth; cold, coldness; temperature; air; dew; dawn
+- Up high: sunset; star; moon; Earth (planet) # Literally “mother earth”.; world; nature
+- Underfoot: earth, soil; stone; sand; mud; dust; fire, flame
+- To the touch: warm; cool; wet; dry; light, bright; dark
+> The moon is beautiful
+> The street is wet
+> The weather is warm today
+> The night is dark
+> A big white cloud
+@w20 | Animals | Borjomi Gorge | The plural is made with -ebi: lomi, “lion”, lomebi, “lions”, mela, “fox”, melebi, “foxes”.
+- In the yard: cow; bull, ox; sheep; goat; pig; donkey
+- Birds of the yard: hen, chicken; rooster; duck; goose; turkey (bird); hare, rabbit
+- In the woods: fox; deer; hedgehog; squirrel; wild boar; badger
+- Far from here: lion; tiger; elephant; monkey; giraffe; crocodile
+- Crawling: snake; frog; turtle; mouse; lizard; spider
+> The fox is smart
+> The turtle walks slowly | walks
+> A white sheep
+> This hare is small
+> The lion is strong
+@w21 | Birds and flowers | Lagodekhi | Ia, “violet”, is one of the shortest words in Georgian, and a woman's name as well.
+- Birds: pigeon, dove; sparrow; crow; owl; swallow (bird); nightingale
+- Insects: bee; butterfly; ant; fly; mosquito; beetle
+- Trees: oak; pine; fir, spruce; linden; chestnut; birch
+- Flowers: rose; violet; poppy; daisy, camomile; tulip; snowdrop
+- The rest: leaf; branch; root; grass; seed; mushroom
+> A red rose
+> The butterfly is beautiful
+> The nightingale sings | sings
+> The oak is a tall tree
+> A green leaf
+@w30 | Village | Shiraki steppe | A tone is a clay oven set in the ground: long loaves called shoti are slapped straight onto its hot wall.
+- Around the house: village; field; garden; vegetable garden; fence; gate
+- Buildings: well (for water); mill; barn; farm; henhouse; tone, bread oven
+- Harvest: wheat; barley; hay; harvest; hoe; spade
+- Old labor: tractor; ox cart; yoke; plow; sickle; scythe
+- Working: peasant; I sow; I water; I pick, I gather; I dig; I plant
+> Grandmother lives in the village | in the village
+> I'm picking grapes | grapes (as object)
+> There is hot bread in the tone | in the tone
+> The garden is green
+> A good harvest
