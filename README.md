@@ -33,6 +33,10 @@ npm run build
 
 Set `SITE_URL` to the public address to write the link-preview tags.
 
+## Publishing
+
+Every push to `main` checks the course and publishes `site/` to https://murpiter.github.io/vazi/ (`.github/workflows/pages.yml`). It needs one switch in the repository: Settings > Pages > Source: GitHub Actions.
+
 ## Layout
 
 | Path | What it holds |

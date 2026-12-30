@@ -28,5 +28,5 @@ for (const s of SENTENCES) for (const t of s.ge.split(/[^ა-ჰ]+/).filter(Bool
 }
 const same = new Set(); for (const l of [...new Set(UNITS.map(u => u.level))]) UNITS.filter(u => u.level === l).reduce((seen, u) => { if (seen.has(u.img)) same.add(`level ${l + 1} repeats ${u.img}: ${u.id}`); return seen.add(u.img); }, new Set());
 problems.push(...same);
-if (process.argv[2] === "check") { console.log(words.length, 'words', SENTENCES.length, 'sentences', NODES.length, 'nodes'); console.log(problems.join('\n')); NODES.filter(n=>n.kind==='lesson').forEach(n=>console.log(n.id,n.title,n.sentences.map(i=>SENTENCES[i].ge).join(' | '))); }
+if (process.argv[2] === "check") { console.log(words.length, 'words', SENTENCES.length, 'sentences', NODES.length, 'nodes'); console.log(problems.join('\n')); if (problems.length) process.exitCode = 1; NODES.filter(n=>n.kind==='lesson').forEach(n=>console.log(n.id,n.title,n.sentences.map(i=>SENTENCES[i].ge).join(' | '))); }
 else console.log(JSON.stringify({ words: words.map(w => w.ge), sentences: SENTENCES.map(s => s.ge), letters: LETTERS.map(l => l.ge), units: UNITS.map(u => ({ words: u.words, sentences: u.sentences.map(i => SENTENCES[i].ge) })) }));

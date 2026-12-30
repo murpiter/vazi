@@ -2,7 +2,7 @@
   "name": "vazi",
   "version": "1.0.0",
   "private": true,
-  "description": "A game for learning Georgian from zero, with a Russian interface",
+  "description": "A game for learning Georgian from zero, in Russian and English",
   "scripts": {
     "start": "python3 -m http.server 8123 --directory site",
     "build": "node tools/build.js",
