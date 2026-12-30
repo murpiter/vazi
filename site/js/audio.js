@@ -2,7 +2,14 @@
 let ctx = null, voiceIndex = null, playing = null;
 const sprites = {}; // number -> Promise<AudioBuffer>
 let onVoice = () => {};
-const audio = () => { ctx ||= new AudioContext(); if (ctx.state === 'suspended') ctx.resume(); return ctx; };
+function audio() {
+  if (!ctx) { ctx = new AudioContext(); try { navigator.audioSession.type = 'playback'; } catch { /* only Safari: speak even with the silent switch on */ } }
+  if (ctx.state !== 'running') ctx.resume().catch(() => {}); // iPhones also use "interrupted" after a call
+  return ctx;
+}
+// Phones allow sound only from a touch, and only if the context wakes inside it.
+document.addEventListener('click', () => { if (S.set.voice || S.set.sound) try { audio(); } catch { /* no audio here */ } }, true);
+document.addEventListener('visibilitychange', () => { if (document.hidden) try { playing?.stop(); } catch { /* already ended */ } });
 
 fetch('audio/ka.json').then(r => r.ok ? r.json() : null).then(v => { voiceIndex = v; onVoice(); }).catch(() => {});
 

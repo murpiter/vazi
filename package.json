@@ -1,0 +1,15 @@
+{
+  "name": "vazi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A game for learning Georgian from zero, with a Russian interface",
+  "scripts": {
+    "start": "python3 -m http.server 8123 --directory site",
+    "build": "node tools/build.js",
+    "check:content": "node tools/dump_content.js check",
+    "check:play": "node tools/check.js http://localhost:8123/ shots play",
+    "check:touch": "node tools/touch.js http://localhost:8123/",
+    "check:phones": "mkdir -p shots && node tools/phones.js http://localhost:8123/ shots"
+  },
+  "devDependencies": { "playwright": "^1.48.0" }
+}

@@ -83,7 +83,7 @@ function wordRows() {
 const PAGE = 80;
 const freshRows = () => { rows = PAGE; $('rows').innerHTML = wordRows(); };
 const wordsView = () => (rows ||= PAGE, `<div class="page"><h1>Слова</h1><p class="lead">Весь словарь игры. Точки показывают, насколько прочно слово запомнилось.</p>${reviewButton('narrow')}
-  <input id="search" type="search" placeholder="Искать: вода, ts'q'ali, წყალი" aria-label="Поиск по словам" value="${esc(query)}" autocomplete="off">
+  <input id="search" type="search" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Искать: вода, ts'q'ali, წყალი" aria-label="Поиск по словам" value="${esc(query)}" autocomplete="off">
   <div class="chips">${[['all', 'Все'], ['known', 'Знакомые']].map(([id, t]) => `<button data-a="filter" data-id="${id}" aria-pressed="${levelFilter === id}">${t}</button>`).join('')}</div>${levelBar('filter', +levelFilter)}<div id="rows">${wordRows()}</div></div>`);
 
 // ---------- Awards and settings ----------
@@ -102,6 +102,7 @@ function awardsView() {
       <div><h3>Цель на день</h3>${choice('goal', [[15, '15'], [30, '30'], [50, '50'], [80, '80']])}</div>
       <div><h3>Голос</h3>${choice('voice', [[true, 'Включён'], [false, 'Выключен']])}</div>
       <div><h3>Звуки</h3>${choice('sound', [[true, 'Включены'], [false, 'Выключены']])}</div>
+      ${deviceSettings()}
       <div><h3>Начать заново</h3><button class="ghost" data-a="reset">Стереть прогресс</button></div></div>
     <p class="small">${saved} Голос синтезированный: Natia из проекта RHVoice (Бека Гозалишвили, Ольга Яковлева, Владимер Урдулашвили), для личного некоммерческого использования.</p></div>`;
 }
@@ -122,7 +123,7 @@ function route() {
   render();
   if (tab === 'path') { if (old !== tab && pathLevel !== null) { pathLevel = null; render(); } toCurrent(); } else if (old !== tab) scrollTo(0, 0);
 }
-function openSheet(html) { const d = $('sheet'); d.innerHTML = html; if (!d.open) d.showModal(); }
+function openSheet(html) { const d = $('sheet'); d.innerHTML = html; d.scrollTop = 0; if (!d.open) { d.showModal(); d.focus({ preventScroll: true }); hold(); } document.body.classList.add('busy'); }
 
 function onAction(a, el) {
   if (a === 'dismiss') return $('sheet').close();
@@ -146,8 +147,10 @@ function onAction(a, el) {
   if (a === 'set') { const v = el.dataset.v; S.set[el.dataset.key] = v === 'true' ? true : v === 'false' ? false : /^\d+$/.test(v) ? +v : v; S.setAt = Date.now(); save(); const y = scrollY; render(); scrollTo(0, y); return; }
   if (a === 'reset') return openSheet('<h2>Стереть весь прогресс?</h2><p>Очки, слова и значки исчезнут на всех устройствах. Вернуть их нельзя.</p><div class="row"><button class="main" data-a="dismiss">Оставить</button><button class="ghost" data-a="wipe-all">Стереть</button></div>');
   if (a === 'wipe-all') { const set = S.set; S = emptyState(); S.set = set; S.reset = S.setAt = S.started = Date.now(); save(); $('sheet').close(); return render(); }
+  if (deviceAction(a)) return;
   act(a, el);
 }
+$('sheet').addEventListener('close', () => document.body.classList.toggle('busy', !play.hidden));
 document.addEventListener('click', ev => {
   const el = ev.target.closest('[data-a]');
   if (el && !el.disabled) return onAction(el.dataset.a, el);
@@ -160,6 +163,7 @@ document.addEventListener('keydown', ev => {
   else if (ev.key === 'Enter' && !/BUTTON|A/.test(document.activeElement?.tagName)) play.querySelector('footer .main:not([disabled])')?.click();
   else if (ev.key === 'Escape') onAction('quit', play);
 });
+document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'search') ev.target.blur(); }); // lets the phone keyboard go
 addEventListener('hashchange', route);
 onRemote = changed => { if (changed && !L) { render(); toCurrent(); } };
 onVoice = () => { if (!L) render(); else if (L.phase === 'ask') renderTask(); };

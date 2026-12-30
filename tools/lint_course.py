@@ -1,9 +1,8 @@
+"""Finds repeats, mixed alphabets and words missing from a Georgian word list. Usage, from tools/: lint_course.py WORD_LIST (one word per line)"""
 import json,re,subprocess,sys,collections
-D='/tmp/claude-0/s/607980288123/scratchpad/lex/'
 ex=json.loads(subprocess.check_output(['node','dump_content.js']))
-have=set(ex['words'])
-dic=set(l.strip().split('/')[0] for l in open(D+'aff',encoding='utf8') if l.strip() and not l.strip().startswith('#'))
-freq={l.split()[0]:int(l.split()[1]) for l in open(D+'freq_full.txt',encoding='utf8') if len(l.split())==2}
+course=set(w for u in ex['units'] for w in u['words']); have=set()
+dic=set(l.strip().split('/')[0] for l in open(sys.argv[1],encoding='utf8') if l.strip() and not l.strip().startswith('#'))
 print('dic',len(dic),'have',len(have))
 seen={};dup=[];unk=[];units=0;mixed=[];ruid=collections.defaultdict(list)
 for f in 'abcd':
@@ -21,8 +20,8 @@ for f in 'abcd':
         elif ge in seen: dup.append((u,ge,seen[ge]))
         else: seen[ge]=u; ruid[ru].append(ge)
         for w in ge.split():
-          if w not in dic and w not in freq: unk.append((u,w,ru))
-print('units',units,'new unique',len(seen),'total',len(seen)+len(have))
+          if w not in dic: unk.append((u,w,ru))
+print('units',units,'new unique',len(seen),'total',len(course))
 print('MIXED',mixed); print('DUP',len(dup)); [print(' ',*d,sep=' | ') for d in dup]
 print('SAME RU',[(k,v) for k,v in ruid.items() if len(v)>1])
 print('UNKNOWN',len(unk)); print('; '.join(f'{w}={r}' for _,w,r in unk))

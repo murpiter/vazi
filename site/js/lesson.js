@@ -144,8 +144,8 @@ function start(kind, node) {
   warmUp(q.flatMap(e => [e.id, e.s !== undefined ? SENTENCES[e.s].ge : '', e.ge ? 'letter:' + e.ge : '']).filter(Boolean));
   openPlayer();
 }
-function openPlayer() { document.getElementById('app').hidden = true; play.hidden = false; renderTask(true); }
-function closePlayer() { L = null; pathLevel = null; play.hidden = true; play.innerHTML = ''; document.getElementById('app').hidden = false; render(); toCurrent(); }
+function openPlayer() { document.getElementById('app').hidden = true; play.hidden = false; document.body.classList.add('busy'); hold(); renderTask(true); }
+function closePlayer() { L = null; pathLevel = null; play.hidden = true; play.innerHTML = ''; document.getElementById('app').hidden = false; document.body.classList.remove('busy'); render(); toCurrent(); }
 
 const listenButtons = key => `<button class="listen" data-a="say" data-key="${key}" aria-label="Послушать ещё раз">${ICON.sound}</button><button class="link" data-a="slow" data-key="${key}">Медленнее</button>`;
 const lit = (w, ge) => [...w].map(c => c === ge ? `<mark>${c}</mark>` : c).join('');
@@ -186,7 +186,7 @@ function taskBody(e) {
       return e.dir === 'ge' ? { ask: 'Собери фразу', check: true, html: `<div class="card"><p class="prompt">${s.ru}</p></div>${tileBoard(e.tiles, t => word(t), '', 'нажимай на слова')}${glossLine(s)}` }
         : { ask: 'Переведи на русский', check: true, html: `<div class="card"><p class="phrase">${geTokens(s).map(w => word(w)).join('')}</p>${say(s.ge)}</div>${tileBoard(e.tiles, t => t, '', 'нажимай на слова')}${glossLine(s)}` };
     }
-    case 'lintro': { const l = LETTER[e.ge]; return { ask: 'Новая буква', html: `<div class="card lintro"><canvas class="trace" data-ge="${l.ge}" aria-label="Буква ${l.name}, её можно обвести"></canvas><div><p class="sound">${soundLabel(l)} ${say('letter:' + l.ge)}</p><p>${l.how}</p><p class="note">Обведи букву пальцем или мышкой.</p><ul class="examples">${exampleWords(l.ge, 2)}</ul></div></div>` }; }
+    case 'lintro': { const l = LETTER[e.ge]; return { ask: 'Новая буква', html: `<div class="card lintro"><canvas class="trace" data-ge="${l.ge}" aria-label="Буква ${l.name}, её можно обвести"></canvas><div><p class="sound">${soundLabel(l)} ${say('letter:' + l.ge)}</p><p>${l.how}</p><p class="note">Обведи букву пальцем.</p><ul class="examples">${exampleWords(l.ge, 2)}</ul></div></div>` }; }
     case 'letter': {
       const l = LETTER[e.ge];
       if (e.mode === 'lsound') return { ask: 'Какой это звук?', html: `<div class="card">${geo(l.ge, 'huge')}</div>${optionList(e.opts, o => soundLabel(LETTER[o]), e.ge)}` };
@@ -221,8 +221,8 @@ function renderTask(fresh) {
 function answer(ok) {
   const e = L.q[L.i], id = itemOf(e);
   L.ok = ok; L.phase = 'done'; L.praise = rnd(PRAISE.length);
-  if (ok) { L.solved++; L.combo++; L.top = Math.max(L.top, L.combo); if (!e.again) L.right++; sfx.ok(L.combo); }
-  else { L.combo = 0; L.miss++; sfx.bad(); if (L.kind === 'exam') L.solved++; else L.q.push({ ...e, again: true }); }
+  if (ok) { L.solved++; L.combo++; L.top = Math.max(L.top, L.combo); if (!e.again) L.right++; sfx.ok(L.combo); buzz(12); }
+  else { L.combo = 0; L.miss++; sfx.bad(); buzz([25, 50, 25]); if (L.kind === 'exam') L.solved++; else L.q.push({ ...e, again: true }); }
   if (id && !(ok && e.again)) mark(id, ok);
   if (e.ids) e.ids.forEach(x => mark(e.t === 'lpairs' ? 'L:' + x : x, true));
   const sol = solution(e);
@@ -252,7 +252,7 @@ function finish(ok) {
   }
   const xp = lines.reduce((t, l) => t + l[1], 0), was = today().xp || 0;
   const won = ok ? book({ xp, node, fields: { right: L.right, lessons: review ? 0 : 1, perfect: perfect ? 1 : 0, review: review ? 1 : 0 } }) : (save(), { medals: [], level: 0 });
-  ok ? sfx.win() : sfx.bad();
+  ok ? sfx.win() : sfx.bad(); if (ok) { buzz([15, 60, 15, 60, 40]); navigator.storage?.persist?.().catch(() => {}); }
   results({ ok, xp, lines, won, was, title: ok ? L.kind === 'exam' ? 'Проверка сдана!' : perfect ? 'Без единой ошибки!' : 'Готово!' : 'Пока не сдано' });
 }
 function results({ ok, xp, lines, won, was, title }) {
@@ -263,6 +263,7 @@ function results({ ok, xp, lines, won, was, title }) {
       <p>${now >= goal ? 'Кувшин сегодня полон.' : `В кувшине ${now} из ${goal} на сегодня.`} Подряд: ${days(s)}.</p>` : `<p>Ошибок больше ${EXAM_MISTAKES}. Повтори уроки раздела и возвращайся, попыток сколько угодно.</p>`}
     ${won.level ? `<p class="won"><img src="img/node-now.webp" alt=""><span><b>Уровень ${won.level}: ${levelName(won.level)}</b>Новое звание за накопленные очки</span></p>` : ''}
     ${won.medals.map(a => `<p class="won"><img src="img/badge-${a.id}.webp" alt=""><span><b>${a.name}</b>${a.text}</span></p>`).join('')}
+    ${ok && !hosted && !installed() && Object.keys(S.done).length === 3 ? '<p class="hint">Чтобы игра была под рукой, добавь её на экран телефона: «Награды», внизу «На экран телефона».</p>' : ''}
     <button class="main" data-a="close">Продолжить</button></div></section>`;
   play.scrollTop = 0;
   play.querySelector('.main').focus({ preventScroll: true });
