@@ -2,6 +2,10 @@
 
 A free game for learning Georgian from zero, made for the people who come to live in Georgia. In Russian and English. Short lessons hang like painted suns on a branch that runs down through Georgian landscapes and puppet-theatre scenes.
 
+**[Play Vazi](https://claude.ai/artifact/KHCdGrYvJqdhPSs7xUo6p9)**
+
+![Vazi: a clock tower with an angel above an old town](site/img/share.jpg)
+
 - 2096 words and 404 sentences in 8 levels, from everyday words to rare ones
 - A transliteration (Latin or Cyrillic) next to every Georgian word, always computed from the spelling
 - A separate alphabet tab: 33 letters with tracing, sounds and example words
