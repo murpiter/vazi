@@ -2,7 +2,7 @@
 
 A free game for learning Georgian from zero, made for the people who come to live in Georgia. In Russian and English. Short lessons hang like painted suns on a branch that runs down through Georgian landscapes and puppet-theatre scenes.
 
-**[Play Vazi](https://claude.ai/artifact/KHCdGrYvJqdhPSs7xUo6p9)**
+**[Играть на русском](https://murpiter.github.io/vazi/)** · **[Play in English](https://murpiter.github.io/vazi/?lang=en)**
 
 ![Vazi: a clock tower with an angel above an old town](site/img/share.jpg)
 
