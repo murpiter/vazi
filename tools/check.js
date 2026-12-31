@@ -2,6 +2,7 @@
 const { chromium } = require('playwright');
 const [url, dir, what, part = 0, of = 1] = process.argv.slice(2);
 const solve = `(() => { const e = L.q[L.i], click = s => play.querySelector(s).click();
+  if (L.kind === 'match') { const k = L.groups.findIndex(g => g.gone.length < g.ids.length); if (k < 0) return endMatch(); const g = L.groups[k], id = g.ids.find(x => !g.gone.includes(x)), other = g.ids.find(x => x !== id && !g.gone.includes(x)); if (other && Math.random() < .1) { click('#group-' + k + ' [data-side="l"][data-id="' + id + '"]'); click('#group-' + k + ' [data-side="r"][data-id="' + other + '"]'); } click('#group-' + k + ' [data-side="l"][data-id="' + id + '"]'); return click('#group-' + k + ' [data-side="r"][data-id="' + id + '"]'); }
   if (L.phase === 'done' || /intro$/.test(e.t)) return onAction('next', play);
   const wrong = window.missRate && Math.random() < window.missRate;
   if (wrong && (e.opts || e.t === 'spot')) return onAction('skip', play);
@@ -19,14 +20,14 @@ const solve = `(() => { const e = L.q[L.i], click = s => play.querySelector(s).c
   if (what === 'play') {
     const p = await open({ viewport: { width: 390, height: 800 } });
     const r = await p.evaluate(`(() => { window.missRate = .12; const log = {}, wide = [];
-      const run = (kind, node) => { start(kind, node); let n = 0; while (L && n++ < 400) { const e = L.q[L.i]; if (!/intro$/.test(e.t)) log[e.t + (e.mode ? ':' + e.mode : '')] = (log[e.t + (e.mode ? ':' + e.mode : '')] || 0) + 1;
+      const run = (kind, node) => { kind === 'match' ? startMatch() : start(kind, node); let n = 0; while (L && n++ < (kind === 'match' ? 2500 : 400)) { const e = L.q[L.i] || { t: 'match' }; if (!/intro$/.test(e.t)) log[e.t + (e.mode ? ':' + e.mode : '')] = (log[e.t + (e.mode ? ':' + e.mode : '')] || 0) + 1;
           if (play.scrollWidth > innerWidth) wide.push(e.t + ' ' + (e.id || e.s || e.ge));
           if (e.opts && (e.opts.length < 4 || new Set(e.opts).size !== e.opts.length)) wide.push('options ' + JSON.stringify(e)); ${solve} }
         if (L) wide.push('stuck ' + kind + ' ' + (node && node.id)); if (!play.querySelector('.results')) wide.push('no results'); closePlayer(); };
       const until = (kind, node) => { for (let k = 0; k < 12 && !S.done[node.id]; k++) { window.missRate = kind === 'exam' ? .05 : .12; run(kind, node); } if (!S.done[node.id]) wide.push('never passed ' + node.id); };
       const a = Math.floor(NODES.length * ${part} / ${of}), b = Math.floor(NODES.length * (${+part + 1}) / ${of}); if (a) { S.items['გამარჯობა'] = { b: 1, n: 1, t: 1 }; NODES.slice(0, a).forEach(n => { S.done[n.id] = 1; }); }
       for (const n of NODES.slice(a, b)) until(n.kind, n); if (!a) for (const n of LETTER_NODES) until('letters', n);
-      run('review'); if (known('letter').length >= 5) run('letter-review'); run('lesson', NODES[5]); run('letters', LETTER_NODES[2]);
+      run('review'); const met = known('word').length; S.set.voice = false; run('match'); S.set.voice = true; /* muted: no person taps thousands of words a second. One step per word and one to finish */ log.match === met + 1 || wide.push('match ' + log.match + ' of ' + met); if (known('letter').length >= 5) run('letter-review'); run('lesson', NODES[5]); run('letters', LETTER_NODES[2]);
       return { log, wide: [...new Set(wide)], xp: totalXp(), level: level(), words: known('word').length, letters: known('letter').length, medals: Object.keys(S.ach), saved: !!localStorage.getItem(KEY) }; })()`);
     console.log(JSON.stringify(r, null, 1));
     const q = await p.evaluate(`speak(NODES[Math.floor(NODES.length * (${part} + .5) / ${of})].words[0]).then(() => !!playing && playing.buffer.duration)`); console.log('sprite seconds', q);

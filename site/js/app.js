@@ -40,10 +40,12 @@ function pathView() {
 }
 
 // ---------- Side panel ----------
-function reviewButton(cls = '') {
+function reviewButton() {
   const due = dueItems('word').length;
-  return known('word').length < 5 ? '' : `<button class="main ${cls}" data-a="review">${due ? `${T('Повторить', 'Review')}: ${counted(due, 'word')}` : T('Повторить слова', 'Review words')}</button>`;
+  return known('word').length < 5 ? '' : `<button class="main" data-a="review">${due ? `${T('Повторить', 'Review')}: ${counted(due, 'word')}` : T('Повторить слова', 'Review words')}</button>`;
 }
+// The Words tab offers both ways to review: plain pairs, or mixed tasks.
+const practiceButtons = () => known('word').length < 5 ? '' : `<div class="row practice"><button class="main" data-a="match">${T('Повторять парами', 'Match pairs')}</button><button class="ghost" data-a="review">${T('Повторять в заданиях', 'Review in tasks')}</button></div>`;
 function sideHtml() {
   const xp = today().xp || 0, goal = S.set.goal;
   return `<div class="sidebox"><div class="goal">${jug(xp / goal)}<div><h2>${xp} ${T('из', 'of')} ${goal}</h2><p>${xp >= goal ? T('Кувшин полон, цель дня выполнена', "The jug is full, today's goal is met") : T('очков сегодня', 'points today')}</p></div></div>
@@ -80,7 +82,7 @@ function wordRows() {
 }
 const PAGE = 80;
 const freshRows = () => { rows = PAGE; $('rows').innerHTML = wordRows(); };
-const wordsView = () => (rows ||= PAGE, `<div class="page"><h1>${T('Слова', 'Words')}</h1><p class="lead">${T('Весь словарь игры. Точки показывают, насколько прочно слово запомнилось.', 'Every word in the game. The dots show how well you remember it.')}</p>${reviewButton('narrow')}
+const wordsView = () => (rows ||= PAGE, `<div class="page"><h1>${T('Слова', 'Words')}</h1><p class="lead">${T('Весь словарь игры. Точки показывают, насколько прочно слово запомнилось.', 'Every word in the game. The dots show how well you remember it.')}</p>${practiceButtons()}
   <input id="search" type="search" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${T('Искать: вода', 'Search: water')}, ts'q'ali, წყალი" aria-label="${T('Поиск по словам', 'Search words')}" value="${esc(query)}" autocomplete="off">
   <div class="chips">${[['all', T('Все', 'All')], ['known', T('Знакомые', 'Met')]].map(([id, t]) => `<button data-a="filter" data-id="${id}" aria-pressed="${levelFilter === id}">${t}</button>`).join('')}</div>${levelBar('filter', +levelFilter)}<div id="rows">${wordRows()}</div></div>`);
 
@@ -138,6 +140,7 @@ function onAction(a, el) {
   if (a === 'jump') { $('sheet').close(); return start('exam', NODES.find(n => n.id === el.dataset.id)); }
   if (a === 'tip') { const u = UNITS[+el.dataset.u]; return openSheet(`<h2>${T(u.title)}</h2><p>${T(u.tip)}</p><ul class="examples">${u.sentences.slice(0, 4).map(i => SENTENCES[i]).map(s => `<li>${say(s.ge)}${word(s.ge)}<span>${mean(s)}</span></li>`).join('')}</ul><div class="row"><button class="main" data-a="dismiss">${T('Понятно', 'Got it')}</button></div>`); }
   if (a === 'review') return start('review');
+  if (a === 'match') return startMatch();
   if (a === 'letter-review') return start('letter-review');
   if (a === 'letters') return start('letters', LETTER_NODES[+el.dataset.i]);
   if (a === 'letter') { letterSheet(el.dataset.ge); return speak('letter:' + el.dataset.ge); }

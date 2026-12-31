@@ -28,6 +28,13 @@ const ok = (name, v, more = '') => { if (!v) bad++; console.log(v ? 'ok  ' : 'FA
   ok('a lesson played by finger', await p.evaluate('S.done["u1-l1"] >= 1'), `${steps} steps, ${covered} covered targets`); ok('nothing covered a target', !covered);
   ok('sound runs after a touch', await p.evaluate('ctx && ctx.state') === 'running'); ok('no focus ring after taps', !(await p.evaluate(`play.querySelector('.main').matches(':focus-visible')`)));
   await p.goBack(); await wait(400); ok('Back leaves the results', !(await state()).playing);
+  // Matching every known word
+  await p.tap('#nav a[href="#words"]'); await wait(300); await p.tap('[data-a=match]'); await wait(300); const all = await p.evaluate('L.groups.map(g => g.ids)'), before = await p.evaluate('totalXp()');
+  ok('matching holds every known word', await p.evaluate(`L.total === known('word').length`) && all.flat().length === await p.evaluate('L.total'), all.map(g => g.length).join(' + '));
+  await tap(`#group-0 [data-side=l][data-id="${all[0][0]}"]`); await tap(`#group-0 [data-side=r][data-id="${all[0][1]}"]`); await wait(500); ok('a wrong pair stays open', await p.evaluate('L.solved === 0 && L.miss === 1') && !(await p.$('.match .on')));
+  for (const id of all[0]) { await tap(`#group-0 [data-side=l][data-id="${id}"]`); await tap(`#group-0 [data-side=r][data-id="${id}"]`); }
+  ok('a finished group brings points', await p.evaluate('totalXp()') === before + 3); ok('nothing covered a pair', !covered);
+  if (await p.evaluate(`L?.kind === 'match'`)) await p.goBack(); await wait(1100); ok('Back shows the results', !!(await p.$('.results'))); await p.goBack(); await wait(400); s = await state(); ok('Back returns to the words', !s.playing && s.tab === 'words');
   // Moving progress
   await p.tap('#nav a[href="#awards"]'); await wait(300); const xp = await p.evaluate('totalXp()');
   const [d] = await Promise.all([p.waitForEvent('download'), p.tap('[data-a=export]')]), save = path.join(os.tmpdir(), 'vazi-save.json'); await d.saveAs(save);

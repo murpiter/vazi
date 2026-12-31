@@ -206,6 +206,7 @@ function solution(e) {
 const PRAISE = [['სწორია', ['верно', 'right']], ['ძალიან კარგი', ['очень хорошо', 'very good']], ['ყოჩაღ', ['молодец', 'well done']], ['შესანიშნავი', ['отлично', 'excellent']]];
 
 function renderTask(fresh) {
+  if (L.kind === 'match') return renderMatch();
   const e = L.q[L.i], body = taskBody(e), done = L.phase === 'done', sol = done ? solution(e) : null;
   const berries = Array.from({ length: L.total }, (_, i) => `<i class="${i < L.solved ? 'on' : ''}"></i>`).join('');
   const intro = e.t === 'intro' || e.t === 'lintro';
@@ -275,6 +276,7 @@ function act(a, el) {
   if (a === 'slow') return speak(el.dataset.key, true);
   if (a === 'close') return closePlayer();
   if (!L) return;
+  if (L.kind === 'match') return matchAct(a, el);
   const e = L.q[L.i];
   if (a === 'quit') return openSheet(`<h2>${T('Выйти из урока?', 'Leave the lesson?')}</h2><p>${T('Ответы по словам сохранятся, но сам урок придётся начать заново.', 'Your answers are saved, but the lesson will start over.')}</p><div class="row"><button class="main" data-a="dismiss">${T('Остаться', 'Stay')}</button><button class="ghost" data-a="leave">${T('Выйти', 'Leave')}</button></div>`);
   if (a === 'next') return L.phase === 'done' || /intro$/.test(e.t) ? next() : undefined;

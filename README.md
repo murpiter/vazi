@@ -46,6 +46,7 @@ Every push to `main` checks the course and publishes `site/` to https://murpiter
 | `tools/english/*.txt` | The English side of every unit, compiled into `site/js/english.js` |
 | `site/js/i18n.js` | Interface language: `T('Слова', 'Words')` holds both texts in place |
 | `site/js/lesson.js` | Task types and the lesson player |
+| `site/js/match.js` | Matching pairs: all the words met so far, in groups |
 | `site/js/store.js` | Progress, streaks, badges, merging of two saves |
 | `site/js/device.js` | Back button, installing, offline download, moving progress |
 | `site/js/audio.js` | Voice sprites and sound effects |

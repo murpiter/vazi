@@ -14,7 +14,8 @@ const SCREENS = [
     listen: `{ t: 'pick', mode: 'listen', id: 'წყალი', opts: ['წყალი', 'ყველი', 'მადლობა', 'გამარჯობა'] }`, build: `build(LONG, 'ge')`, buildru: `build(LONG, 'ru')`, spell: `spell(LONGWORD)`,
     pairs: `pairs(NODES.find(n => n.id === 'w41-l1').words)`, gap: `{ t: 'gap', s: LONG, at: 0, opts: [geTokens(SENTENCES[LONG])[0], 'წყალი', 'ყველი', 'მადლობა'] }`, lintro: `{ t: 'lintro', ge: 'წ' }`, spot: `{ t: 'spot', id: LONGWORD, ge: LONGWORD[1] }`
   }).map(([n, e]) => ['t-' + n, `window.LONG = SENTENCES.map((s, i) => [geTokens(s).length * 100 + s.ge.length, i]).sort((a, b) => b[0] - a[0])[0][1]; window.LONGWORD = Object.keys(WORDS).filter(w => /^[ა-ჰ]+$/.test(w)).sort((a, b) => b.length - a.length)[0]; if ($('sheet').open) $('sheet').close(); L = { kind: 'exam', node: 'u3-x', title: '', q: [${e}], i: 0, total: 14, solved: 5, right: 0, miss: 1, combo: 4, top: 4, phase: 'ask', ui: {} }; openPlayer()`]),
-  ['t-verdict', `answer(false)`],
+  ['t-verdict', `answer(false)`], ['t-right', `L.phase = 'ask'; answer(true)`],
+  ['match', `closePlayer(); startMatch(); matchPick(play.querySelector('[data-side=l]'))`],
   ['results', `results({ ok: true, xp: 23, lines: [['Урок пройден', 15], ['Ни одной ошибки', 5], ['12 верных подряд', 3]], won: { medals: ACHIEVEMENTS.slice(1, 2), level: 2 }, was: 21, title: 'Без единой ошибки!' })`]
 ];
 const FAULTS = `(() => { const out = [], W = innerWidth, root = $('sheet').open ? $('sheet') : play.hidden ? $('app') : play;
